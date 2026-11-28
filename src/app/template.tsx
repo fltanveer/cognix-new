@@ -18,6 +18,8 @@ export default function Template({ children }: { children: React.ReactNode }) {
       c.style.display = "none";
       return;
     }
+    // CSS first-paint intros (globals.css) wait for the curtain on client navigations.
+    document.documentElement.style.setProperty("--intro-offset", "0.55s");
     // The page slide must not leave a transform behind: a transformed ancestor turns every
     // position:fixed pin (ScrollTrigger) into an absolutely-positioned box, so pins jump.
     // Triggers are re-measured once the page is back in its resting place.

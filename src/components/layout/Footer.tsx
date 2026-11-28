@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { site, coreServices, industries } from "@/content/site";
+import { site, coreServices, addonServices, industries } from "@/content/site";
 import { FooterLogo } from "@/components/layout/FooterLogo";
 import { Linkedin, Instagram, Facebook } from "lucide-react";
 
@@ -48,12 +48,13 @@ export function Footer() {
       <div className="container-x grid gap-12 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div className="max-w-[40ch] sm:col-span-2 md:col-span-3 lg:col-span-1">
           <p className="text-[18px] leading-[1.45] text-[var(--ink)]">
-            We modernize operations with structured AI and connected systems, for growing companies in Boston and New York.
+            AI workflow automation and custom software for growing companies in Boston and New York.
           </p>
           <address className="mt-6 space-y-1 text-[15px] not-italic text-[var(--ink-2)]">
             <div>
               {site.address.street}, {site.address.city}, {site.address.region} {site.address.zip}
             </div>
+            <div>Serving Boston, New York and clients across the US</div>
             <div>
               <a className="link-u" href={`mailto:${site.email}`}>
                 {site.email}
@@ -81,7 +82,7 @@ export function Footer() {
             ))}
           </ul>
         </div>
-        {col("Services", coreServices.map((s) => ({ label: s.name, href: `/services/${s.slug}` })))}
+        {col("Services", [...coreServices, ...addonServices].map((s) => ({ label: s.name, href: `/services/${s.slug}` })))}
         {col("Industries", industries.map((s) => ({ label: s.name, href: `/industries/${s.slug}` })))}
         {col("Company", [
           { label: "Work", href: "/work" },

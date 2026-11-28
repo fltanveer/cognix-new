@@ -14,6 +14,11 @@ type Props = {
   stagger?: number;
   delay?: number;
   start?: string;
+  /**
+   * Above-the-fold entrance: plays with CSS from the first paint instead of waiting for hydration and
+   * ScrollTrigger, so hero copy counts toward LCP as early as possible. rise → fade-up, everything else → fade.
+   */
+  intro?: boolean;
 } & Record<string, unknown>;
 
 const from: Record<Variant, gsap.TweenVars> = {
@@ -34,11 +39,12 @@ const to: Record<Variant, gsap.TweenVars> = {
 };
 
 /** Scroll-triggered entrance with several distinct variants so sections don't all fade up the same way. */
-export function Reveal({ as: Tag = "div", children, className, variant = "rise", stagger, delay = 0, start = "top 86%", ...rest }: Props) {
+export function Reveal({ as: Tag = "div", children, className, variant = "rise", stagger, delay = 0, start = "top 86%", intro, ...rest }: Props) {
   const ref = useRef<HTMLElement>(null);
 
   useGSAP(
     () => {
+      if (intro) return;
       const el = ref.current;
       if (!el) return;
       if (prefersReducedMotion()) {
@@ -59,6 +65,15 @@ export function Reveal({ as: Tag = "div", children, className, variant = "rise",
     },
     { scope: ref }
   );
+
+  if (intro) {
+    const cls = [className, variant === "rise" ? "intro-rise" : "intro-fade"].filter(Boolean).join(" ");
+    return (
+      <Tag ref={ref} className={cls} style={{ "--d": `${delay}s` } as React.CSSProperties} {...rest}>
+        {children}
+      </Tag>
+    );
+  }
 
   return (
     // slide-left starts 60px to the right; clip it so phones never get a wider layout viewport.

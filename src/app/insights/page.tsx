@@ -4,12 +4,13 @@ import { getPosts } from "@/content/insights";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/motion/Reveal";
 import { GuideForm } from "@/components/booking/GuideForm";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Insights: AI, Automation, UX & Search for Operators",
+export const metadata: Metadata = pageMetadata({
+  title: "Insights: AI Workflow Automation, Software & UX",
   description: "Practical articles from Cognixlab on AI adoption, workflow automation, product design and search visibility for growing companies in Boston and New York.",
-  alternates: { canonical: "/insights" },
-};
+  path: "/insights",
+});
 
 const fmt = (d: string) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 
@@ -26,7 +27,7 @@ export default async function InsightsPage() {
             <Link href={`/insights/${lead.slug}`} data-cursor="Read" className="group grid gap-8 md:grid-cols-[1.3fr_1fr] md:items-end">
               <div className="media-frame aspect-[16/10]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={lead.cover} alt="" className="transition-transform duration-[900ms] ease-[var(--ease-out)] group-hover:scale-[1.04]" />
+                <img src={lead.cover} alt={lead.coverAlt} className="transition-transform duration-[900ms] ease-[var(--ease-out)] group-hover:scale-[1.04]" />
               </div>
               <div>
                 <div className="text-[14px] text-[var(--ink-3)]">
@@ -47,7 +48,7 @@ export default async function InsightsPage() {
                 <Link href={`/insights/${p.slug}`} className="group grid gap-4 py-8 md:grid-cols-[200px_1fr_160px] md:items-center md:gap-10">
                   <div className="media-frame aspect-[4/3] w-full md:w-[200px]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.thumb} alt="" loading="lazy" className="transition-transform duration-700 group-hover:scale-[1.06]" />
+                    <img src={p.thumb} alt={p.coverAlt} loading="lazy" className="transition-transform duration-700 group-hover:scale-[1.06]" />
                   </div>
                   <div>
                     <div className="text-[13.5px] text-[var(--ink-3)]">{p.category}</div>

@@ -2,6 +2,9 @@ import { defineArrayMember, defineField, defineType } from "sanity";
 
 export const CATEGORIES = ["AI & Automation", "Product & UX", "SEO & Growth", "Software & Engineering", "Company news"];
 
+/** Named authors (Google looks for real, named expertise). Keep in step with `team` in src/content/site.ts. */
+export const AUTHORS = ["Zakaria Mahmud", "AR Tanveer", "Art Prutsalis", "Stanley Chatman"];
+
 export const post = defineType({
   name: "post",
   title: "Blog post",
@@ -28,6 +31,20 @@ export const post = defineType({
       group: "content",
       initialValue: () => new Date().toISOString().slice(0, 10),
       validation: (r) => r.required(),
+    }),
+    defineField({
+      name: "updatedAt",
+      title: "Last updated",
+      type: "date",
+      group: "content",
+      description: "Set this only when you change the substance of a post (new facts, new section). Shown on the post and sent to Google. Leave empty for typo fixes.",
+    }),
+    defineField({
+      name: "author",
+      type: "string",
+      group: "content",
+      options: { list: AUTHORS },
+      description: "Who wrote it. Shown as the byline and in the article schema. Leave empty to credit Cognixlab.",
     }),
     defineField({
       name: "category",

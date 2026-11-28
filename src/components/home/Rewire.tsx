@@ -22,16 +22,24 @@ export function Rewire({ art }: { art: ReactNode }) {
     () => {
       const el = root.current!.querySelector<HTMLElement>(".rw-iso")!;
       // Always wired: status lights on, bus live. Only the signal loop depends on visibility.
-      el.setAttribute("data-rw", "after");
-      el.setAttribute("data-live", "");
-      el.querySelectorAll(".rw-led").forEach((l) => l.setAttribute("data-on", ""));
+      // The SVG arrives after mount (RewireArt fetches it), so the lights are switched on again when it lands.
+      const wire = () => {
+        el.setAttribute("data-rw", "after");
+        el.setAttribute("data-live", "");
+        el.querySelectorAll(".rw-led").forEach((l) => l.setAttribute("data-on", ""));
+      };
+      wire();
+      el.addEventListener("rw:ready", wire);
       const vis = ScrollTrigger.create({
         trigger: root.current,
         start: "top bottom",
         end: "bottom top",
         onToggle: (self) => el.toggleAttribute("data-onscreen", self.isActive),
       });
-      return () => vis.kill();
+      return () => {
+        el.removeEventListener("rw:ready", wire);
+        vis.kill();
+      };
     },
     { scope: root }
   );

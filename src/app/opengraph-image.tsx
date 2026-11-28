@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Cognixlab: we modernize operations with structured AI and connected systems";
+export const alt = "Cognixlab: AI workflow automation and custom software for Boston and New York";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/LegalPage";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = { title: "Accessibility statement", description: "Cognixlab’s commitment to an accessible website and how to report a problem.", alternates: { canonical: "/accessibility" } };
+export const metadata: Metadata = pageMetadata({ title: "Accessibility statement", description: "Cognixlab’s commitment to an accessible website and how to report a problem.", path: "/accessibility" });
 
 export default function Accessibility() {
   return (

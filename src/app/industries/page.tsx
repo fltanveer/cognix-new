@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { Industries } from "@/components/home/Industries";
 import { CtaBand } from "@/components/CtaBand";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Industries: Insurance, AEC & Healthcare Practices",
   description: "Cognixlab focuses on three industries where we have shipped work: insurance and inspections, architecture/engineering/construction, and healthcare practices.",
-  alternates: { canonical: "/industries" },
-};
+  path: "/industries",
+});
 
 export default function IndustriesPage() {
   return (

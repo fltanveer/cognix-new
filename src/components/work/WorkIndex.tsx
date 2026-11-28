@@ -56,7 +56,7 @@ function CollectionCard({ c }: { c: CaseStudy }) {
       <div className="cg-fan" aria-hidden="true">
         {fan.map((it, i) => (
           <span key={it.name} className="cg-fan-page" style={{ ["--i" as string]: i - (fan.length - 1) / 2, zIndex: 10 - Math.abs(i - (fan.length - 1) / 2) * 2 }}>
-            <Image src={it.src} alt="" width={1280} height={it.h} sizes="220px" />
+            <Image src={it.src} alt={`${it.name} ${isSites ? "website" : "landing page"}`} width={1280} height={it.h} sizes="220px" />
           </span>
         ))}
         <span className="cg-count">

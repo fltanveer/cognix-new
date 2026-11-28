@@ -8,12 +8,13 @@ import { SplitHeading } from "@/components/motion/SplitHeading";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
 import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "About Cognixlab | AI, Software, UX & SEO Studio in Burlington, MA" },
-  description: "Cognixlab is a Burlington, MA studio that modernizes operations with AI and connected systems for growing companies in Boston and New York.",
-  alternates: { canonical: "/about" },
-};
+export const metadata: Metadata = pageMetadata({
+  absoluteTitle: "About Cognixlab | AI Automation Company in Burlington, MA",
+  description: "Cognixlab is an AI workflow automation and custom software company in Burlington, MA, for growing companies in Boston and New York. Meet the team.",
+  path: "/about",
+});
 
 const stances = [
   { t: "We say no to quick hacks.", d: "If you want a chatbot bolted onto a broken process, we’re the wrong team. We fix the process first." },
@@ -23,7 +24,7 @@ const stances = [
 ];
 
 const faqs = [
-  { q: "Is Cognixlab a design agency or a tech company?", a: "Both. We blend design thinking, engineering, AI and growth strategy, so you get complete systems rather than isolated deliverables." },
+  { q: "What kind of company is Cognixlab?", a: "An AI workflow automation and custom software company. We connect the tools a business already uses, automate the manual work between them, and build custom software where off-the-shelf tools fall short. Product design and SEO support that work; they are not our main line." },
   { q: "Where are you based, and do you work globally?", a: `We’re headquartered at ${site.address.street}, ${site.address.city}, ${site.address.region}, and focus on Boston and New York. We also work remotely with clients elsewhere.` },
   { q: "How do I get started?", a: "Book a Workflow Review. It’s free, it takes one call, and you leave with an honest view of what to fix first." },
 ];
@@ -33,7 +34,7 @@ export default function AboutPage() {
     <>
       <PageHero art="about"
         title="A studio for operators who are tired of duct tape."
-        lead="Cognixlab helps startups and established companies modernize how they run, through AI-powered software, connected systems, product design and growth strategy. Practical, measurable, and honest about what AI can and can’t do."
+        lead="Cognixlab is an AI workflow automation and custom software company. We help startups and established companies remove manual work by connecting their tools, automating the steps between them and building software where nothing off the shelf fits. Practical, measurable, and honest about what AI can and can’t do."
         crumbs={[{ label: "Home", href: "/" }, { label: "About", href: "/about" }]}
         wide
       />

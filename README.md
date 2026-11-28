@@ -35,6 +35,17 @@ Environment:
 - The hero shader is lazy-loaded (home first-load JS 188 kB), DPR-capped, paused offscreen and when the tab is hidden, and falls back to static CSS lanes.
 - Rule: never put a CSS `transition` on a property GSAP animates on the same element.
 
+## SEO (November 2026 pass)
+What was changed and why is in the SEO plan shared with the team. Rules to keep it working:
+
+- **Metadata:** every page builds its metadata with `pageMetadata()` from `src/lib/seo.ts` (canonical, `og:url`, `og:site_name`). Next.js replaces, not merges, a parent's `openGraph`, so don't hand-write `openGraph` on a page.
+- **Structured data:** Organization + WebSite + ProfessionalService in the root layout (`siteGraph()`), BreadcrumbList from `PageHero` crumbs, Service on service and industry pages, BlogPosting on posts, FAQPage from `<Faq>`. Check changes with Google's Rich Results Test.
+- **One company description:** `site.description` in `src/content/site.ts`. Copy it word for word into G2, Clutch, GoodFirms, DesignRush, LinkedIn and the Google Business Profile, with the same address and phone.
+- **Sitemap dates:** bump `site.contentUpdated` when page copy changes. In the Studio, set a post's *Last updated* only for real content changes, and pick an *Author*.
+- **Search Console / Bing:** set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and `NEXT_PUBLIC_BING_SITE_VERIFICATION` in Vercel to verify ownership with the meta-tag method, then submit `/sitemap.xml`.
+- **`/llms.txt`** is generated from `site.ts` for AI assistants.
+- **Speed:** page H1s and the hero copy animate with CSS from the first paint (`.split-css`, `.intro-rise` in `globals.css`); don't move them back to GSAP or behind `data-pending`, or LCP waits for hydration again. `<SanityLive />` lives only in the Insights and Studio layouts. The home patch-bay figure is served from `/figures/rewire.svg` and loaded near the viewport. The hero shader loads after the `load` event.
+
 ## Before launch — Cognixlab to confirm
 **Booking**
 - [ ] Create a 30-minute "Workflow Review" Calendly event and update `site.booking.url` and `site.booking.minutes` (currently the existing 45-min event).

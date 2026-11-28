@@ -2,24 +2,65 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { BookButton } from "@/components/booking/Booking";
-import { gsap, useGSAP, prefersReducedMotion, release } from "@/lib/gsap";
+import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { site } from "@/content/site";
 import { PhoneInHand } from "@/components/phone/PhoneInHand";
 import { MapPin } from "lucide-react";
 
-// Three.js loads after first paint so the headline and CTA aren't blocked by the shader.
+// Three.js (~140 kB gzipped) loads only once the page has finished loading and the main thread is idle, so it never
+// competes with hydration or the first paint. Data-saver connections get the static lanes instead.
 const SignalField = dynamic(() => import("@/components/hero/SignalField").then((m) => m.SignalField), { ssr: false });
+
+const lanes: React.CSSProperties = {
+  backgroundImage:
+    "repeating-linear-gradient(180deg, transparent 0 calc(100%/30 - 1px), color-mix(in srgb, var(--ink) 22%, transparent) calc(100%/30 - 1px) calc(100%/30))",
+  maskImage: "radial-gradient(ellipse 80% 70% at 75% 45%, black 30%, transparent 80%)",
+};
+
+function DeferredSignalField({ triggerRef, className }: { triggerRef: React.RefObject<HTMLElement | null>; className?: string }) {
+  const [mode, setMode] = useState<"wait" | "shader" | "static">("wait");
+  useEffect(() => {
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (conn?.saveData || /(^|-)2g$/.test(conn?.effectiveType ?? "")) {
+      setMode("static");
+      return;
+    }
+    let idle = 0;
+    let timer = 0;
+    const go = () => {
+      const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+      if (ric) idle = ric(() => setMode("shader"), { timeout: 2000 });
+      else timer = window.setTimeout(() => setMode("shader"), 200);
+    };
+    if (document.readyState === "complete") go();
+    else window.addEventListener("load", go, { once: true });
+    return () => {
+      window.removeEventListener("load", go);
+      const cic = (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
+      if (idle && cic) cic(idle);
+      clearTimeout(timer);
+    };
+  }, []);
+  if (mode === "shader") return <SignalField triggerRef={triggerRef} className={className} />;
+  if (mode === "static")
+    return (
+      <div className={className} aria-hidden="true">
+        <div className="h-full w-full" style={lanes} />
+      </div>
+    );
+  return null;
+}
 
 // Published project results only; each card links to its project page.
 const recent = [
-  { href: "/work/auto-inspect", img: "/img/work/auto-inspect-cover.webp", client: "Auto Inspect", industry: "Insurance", metric: "1 min 47 s", label: "Per inspection report, from four phone photos" },
-  { href: "/work/pknail", img: "/img/work/pknail-cover.webp", client: "PKNail", industry: "AEC", metric: "18h → 45m", label: "Scan-to-model time, native Revit models" },
-  { href: "/work/dr-kibria-seo", img: "/img/work/kibria-cover.webp", client: "Dr. Kibria", industry: "Healthcare", metric: "150%+", label: "Organic growth for a surgeon in 4 months" },
+  { href: "/work/auto-inspect", img: "/img/work/auto-inspect-cover.webp", alt: "Auto Inspect AI vehicle inspection app screens", client: "Auto Inspect", industry: "Insurance", metric: "1 min 47 s", label: "Per inspection report, from four phone photos" },
+  { href: "/work/pknail", img: "/img/work/pknail-cover.webp", alt: "Building point cloud turned into a Revit wall model by PKNail", client: "PKNail", industry: "AEC", metric: "18h → 45m", label: "Scan-to-model time, native Revit models" },
+  { href: "/work/dr-kibria-seo", img: "/img/work/kibria-cover.webp", alt: "Google Maps result for a surgeon's practice on a phone", client: "Dr. Kibria", industry: "Healthcare", metric: "150%+", label: "Organic growth for a surgeon in 4 months" },
 ];
 
 export function Hero() {
@@ -27,17 +68,10 @@ export function Hero() {
 
   useGSAP(
     () => {
+      // The intro (badge, headline, lead, CTAs, proof cards) is CSS (.intro-rise / .split-css in globals.css) so it
+      // starts at first paint instead of after hydration. GSAP only drives the scroll-linked effects below.
       const q = gsap.utils.selector(root);
-      const seq = q("[data-intro]");
-      if (prefersReducedMotion()) {
-        seq.forEach(release);
-        return;
-      }
-      gsap.set(seq, { y: 26, autoAlpha: 0 });
-      seq.forEach(release);
-      const tl = gsap.timeline({ delay: 0.75 });
-      tl.to(seq, { y: 0, autoAlpha: 1, duration: 1, ease: "expo.out", stagger: 0.09 });
-      tl.fromTo(q("[data-proof-line]"), { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: "expo.inOut" }, "-=0.9");
+      if (prefersReducedMotion()) return;
 
       // Phone fades in with CSS (.hero-phone); scroll only owns the wrapper, with explicit start values.
       gsap.fromTo(
@@ -69,7 +103,7 @@ export function Hero() {
 
   return (
     <section ref={root} className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden pb-8 pt-28 md:pb-10 lg:min-h-[min(100svh,1000px)]" aria-labelledby="hero-title">
-      <SignalField triggerRef={root} className="absolute inset-0" />
+      <DeferredSignalField triggerRef={root} className="absolute inset-0" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[var(--canvas)] to-transparent" aria-hidden="true" />
 
       {/* Right side: a hand holding the product, its feed scrolling live; the wrist rises from the hero's bottom edge. */}
@@ -78,26 +112,38 @@ export function Hero() {
       </div>
 
       <div data-hero-copy="" className="container-x relative">
-        <p data-intro="" data-pending="" className="hero-badge mb-6">
-          <span className="hero-badge-tag">AI & digital solutions studio
-          </span>
-          <span className="hero-badge-loc">
-            <MapPin aria-hidden="true" />
-            <span className="hero-badge-long">Massachusetts, USA</span>
-            <span className="hero-badge-short">MA, USA</span>
-          </span>
-        </p>
-
-        <SplitHeading as="h1" id="hero-title" trigger="load" delay={0.25} stagger={0.06} text="Your team is doing work your software should be doing." className="t-hero max-w-[12.5ch] hero-fit" />
+        {/* The badge is part of the H1 so the page's main heading says what we do and where, not only the tagline. */}
+        <SplitHeading
+          as="h1"
+          id="hero-title"
+          trigger="load"
+          delay={0.12}
+          stagger={0.05}
+          text="Your team is doing work your software should be doing."
+          kickerText="AI workflow automation for Boston & New York"
+          kicker={
+            <span className="hero-kicker intro-rise mb-6 flex" style={{ "--d": "0s" } as React.CSSProperties}>
+              <span className="hero-badge">
+                <span className="hero-badge-tag">AI workflow automation</span>
+                <span className="hero-badge-loc">
+                  <MapPin aria-hidden="true" />
+                  <span className="hero-badge-long">Boston &amp; New York</span>
+                  <span className="hero-badge-short">Boston &amp; NYC</span>
+                </span>
+              </span>
+            </span>
+          }
+          className="t-hero max-w-[12.5ch] hero-fit"
+        />
 
         <div className="lg:max-w-[60%]">
 
         <div className="mt-8 grid gap-10 md:mt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-end lg:grid-cols-1 lg:gap-8">
-          <p data-intro="" data-pending="" className="t-lead max-w-[46ch] text-[var(--ink-2)]">
+          <p className="intro-rise t-lead max-w-[46ch] text-[var(--ink-2)]" style={{ "--d": "0.3s" } as React.CSSProperties}>
             We connect the tools you already use and automate the copying, chasing and <span className="whitespace-nowrap">re-typing</span> between them. Every engagement starts
             with a fixed-price, two-week Workflow Assessment, and we use AI only where the numbers work.
           </p>
-          <div data-intro="" data-pending="" className="md:justify-self-end lg:justify-self-start">
+          <div className="intro-rise md:justify-self-end lg:justify-self-start" style={{ "--d": "0.4s" } as React.CSSProperties}>
             <div className="flex flex-wrap gap-3">
               <Magnetic>
                 <BookButton source="hero" />
@@ -113,8 +159,8 @@ export function Hero() {
         </div>
 
         <div className="mt-8 md:mt-10">
-          <div data-proof-line="" className="h-px origin-left bg-[var(--line-strong)]" />
-          <div data-intro="" data-pending="" className="mt-5">
+          <div className="intro-line h-px origin-left bg-[var(--line-strong)]" style={{ "--d": "0.35s" } as React.CSSProperties} />
+          <div className="intro-rise mt-5" style={{ "--d": "0.5s" } as React.CSSProperties}>
             <div className="mb-3 flex items-center justify-between gap-4 text-[13.5px]">
               <span className="text-[var(--ink-3)]" id="recent-work">
                 Recent work
@@ -127,7 +173,7 @@ export function Hero() {
               {recent.map((r) => (
                 <li key={r.href}>
                   <Link href={r.href} data-cursor="View project" className="proof-card group">
-                    <Image src={r.img} alt="" fill sizes="(min-width: 768px) 260px, 100vw" className="proof-card-img" />
+                    <Image src={r.img} alt={r.alt} fill sizes="(min-width: 768px) 260px, 100vw" className="proof-card-img" />
                     <span className="proof-card-shade" aria-hidden="true" />
                     <span className="relative flex items-center justify-between gap-3 text-[12.5px] text-[var(--ink-2)]">
                       <span className="flex min-w-0 items-center gap-2">

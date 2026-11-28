@@ -11,6 +11,8 @@ import { InspectRun } from "@/components/work/InspectRun";
 import { ScanToModel } from "@/components/work/ScanToModel";
 import { CaseVisual } from "@/components/work/CaseVisual";
 import { CollectionGallery } from "@/components/work/CollectionGallery";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return cases.map((c) => ({ slug: c.slug }));
@@ -19,12 +21,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const c = getCase((await params).slug);
   if (!c) return {};
-  return {
-    title: `${c.title} · Work`,
+  const kind = c.collection ? "Portfolio" : c.sample ? "Design Sample" : c.service === "Product & UX" ? "Product Design" : "Case Study";
+  return pageMetadata({
+    ...(c.metaTitle ? { absoluteTitle: c.metaTitle } : { title: `${c.title}: ${kind}` }),
     description: c.metaDescription,
-    alternates: { canonical: `/work/${c.slug}` },
-    openGraph: c.cover ? { images: [c.cover] } : undefined,
-  };
+    path: `/work/${c.slug}`,
+    images: c.cover ? [c.cover] : undefined,
+  });
 }
 
 export default async function CasePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -57,9 +60,10 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
       : [{ k: "Designs shown", v: String(n) }, { k: "Clients", v: `${n}, each its own brand` }, { k: "Sectors", v: String(sectors) }, { k: "Timeline", v: c.timeline ?? "" }];
     return (
       <article>
+      <JsonLd data={breadcrumbLd([{ label: "Home", href: "/" }, { label: "Work", href: "/work" }, { label: c.title, href: `/work/${c.slug}` }])} />
         <header className="relative pb-12 pt-36 md:pt-44">
           <div className="container-x">
-            <Reveal as="nav" variant="fade" aria-label="Breadcrumb" className="mb-8 text-[14px] text-[var(--ink-3)]">
+            <Reveal as="nav" variant="fade" intro aria-label="Breadcrumb" className="mb-8 text-[14px] text-[var(--ink-3)]">
               <Link href="/work" className="link-u hover:text-[var(--ink)]">
                 ← Work
               </Link>
@@ -69,7 +73,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
               {isSites ? "Collection · live websites" : "Collection · separate client designs"}
             </p>
             <SplitHeading as="h1" trigger="load" delay={0.1} text={c.title} className="t-d1 max-w-[16ch]" />
-            <Reveal variant="rise" delay={0.3}>
+            <Reveal variant="rise" intro delay={0.3}>
               <p className="t-lead mt-6 max-w-[60ch] text-[var(--ink-2)]">{c.headline}. {c.challenge}</p>
             </Reveal>
             <Reveal as="dl" variant="rise" stagger={0.06} delay={0.4} className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-[var(--line)] pt-6 md:grid-cols-4">
@@ -115,9 +119,10 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
 
   return (
     <article>
+      <JsonLd data={breadcrumbLd([{ label: "Home", href: "/" }, { label: "Work", href: "/work" }, { label: c.title, href: `/work/${c.slug}` }])} />
       <header className="relative pb-14 pt-36 md:pt-44">
         <div className="container-x">
-          <Reveal as="nav" variant="fade" aria-label="Breadcrumb" className="mb-8 text-[14px] text-[var(--ink-3)]">
+          <Reveal as="nav" variant="fade" intro aria-label="Breadcrumb" className="mb-8 text-[14px] text-[var(--ink-3)]">
             <Link href="/work" className="link-u hover:text-[var(--ink)]">
               ← Work
             </Link>

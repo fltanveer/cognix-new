@@ -17,13 +17,14 @@ import { InspectDemo } from "@/components/home/InspectDemo";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { homeFaqs } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "AI Workflow Automation & Custom Software | Cognixlab, Boston & NYC" },
+export const metadata: Metadata = pageMetadata({
+  absoluteTitle: "AI Workflow Automation & Custom Software | Cognixlab, Boston & NYC",
   description:
     "Cognixlab connects disconnected tools and automates manual work for growing companies in Boston and New York, starting with a fixed-price workflow assessment.",
-  alternates: { canonical: "/" },
-};
+  path: "/",
+});
 
 export default function Home() {
   return (

@@ -6,6 +6,8 @@ import { Reveal } from "@/components/motion/Reveal";
 import { CaseCard } from "@/components/work/CaseCard";
 import { CtaBand } from "@/components/CtaBand";
 import { BookButton } from "@/components/booking/Booking";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata, industryServiceLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return industries.map((i) => ({ slug: i.slug }));
@@ -15,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const ind = industries.find((i) => i.slug === slug);
   if (!ind) return {};
-  return { title: `${ind.name}: AI, automation & growth`, description: `${ind.short} ${ind.intro}`.slice(0, 155), alternates: { canonical: `/industries/${ind.slug}` } };
+  return pageMetadata({ absoluteTitle: ind.metaTitle, description: ind.metaDescription, path: `/industries/${ind.slug}` });
 }
 
 export default async function IndustryPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -26,7 +28,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
 
   return (
     <>
-      <PageHero art={`industry-${ind.slug}`} title={ind.name} lead={ind.intro} crumbs={[{ label: "Home", href: "/" }, { label: "Industries", href: "/industries" }, { label: ind.name, href: `/industries/${ind.slug}` }]}>
+      <PageHero art={`industry-${ind.slug}`} title={ind.h1} lead={ind.intro} crumbs={[{ label: "Home", href: "/" }, { label: "Industries", href: "/industries" }, { label: ind.name, href: `/industries/${ind.slug}` }]}>
         <BookButton source={`industry-${ind.slug}`} />
       </PageHero>
       <section className="section pt-0" aria-labelledby="probs">
@@ -58,6 +60,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         </div>
       </section>
       <CtaBand source={`industry-${ind.slug}-closing`} />
+      <JsonLd data={industryServiceLd(ind)} />
     </>
   );
 }

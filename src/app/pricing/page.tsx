@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { tiers } from "@/content/site";
 import { PageHero } from "@/components/PageHero";
@@ -10,11 +11,11 @@ import { CtaBand } from "@/components/CtaBand";
 import { CaseCard } from "@/components/work/CaseCard";
 import { getCase } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: "Pricing: Workflow Assessment, AI Pilots & Implementation",
+export const metadata: Metadata = pageMetadata({
+  title: "AI Automation Pricing: Assessment, Pilots, Builds",
   description: "Practical AI, scoped and priced up front. Free Workflow Review, $4,500 fixed Workflow Assessment, AI pilots from $12,000, implementation from $25,000.",
-  alternates: { canonical: "/pricing" },
-};
+  path: "/pricing",
+});
 
 const faqs = [
   { q: "Why start with a paid assessment?", a: "Because most AI projects fail on scoping, not engineering. Two weeks of assessment gives you a process map, a proof of concept on your data and a fixed pilot budget, so you can say no with evidence." },

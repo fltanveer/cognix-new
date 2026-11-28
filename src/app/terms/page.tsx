@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/LegalPage";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = { title: "Terms of use", description: "Terms for using the cognixlab.co website.", alternates: { canonical: "/terms" } };
+export const metadata: Metadata = pageMetadata({ title: "Terms of use", description: "Terms for using the cognixlab.co website.", path: "/terms" });
 
 // Plain-language baseline for website use only (client work is governed by signed agreements). Have counsel review before launch.
 export default function Terms() {

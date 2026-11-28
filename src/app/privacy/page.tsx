@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/LegalPage";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = { title: "Privacy policy", description: "How Cognixlab collects, uses and protects personal information submitted through cognixlab.co.", alternates: { canonical: "/privacy" } };
+export const metadata: Metadata = pageMetadata({ title: "Privacy policy", description: "How Cognixlab collects, uses and protects personal information submitted through cognixlab.co.", path: "/privacy" });
 
 // Plain-language baseline. Have counsel review before launch.
 export default function Privacy() {

@@ -5,13 +5,14 @@ import { Method } from "@/components/home/Method";
 import { CtaBand } from "@/components/CtaBand";
 import { QuoteScrub } from "@/components/QuoteScrub";
 import { testimonials } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Services: AI Automation, Custom Software & Product UX",
+export const metadata: Metadata = pageMetadata({
+  title: "AI Automation, Custom Software & UX Services",
   description:
     "Three services, one goal: less manual work. AI & workflow automation, custom software, and product & UX design, plus SEO & growth as an add-on for healthcare practices.",
-  alternates: { canonical: "/services" },
-};
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (

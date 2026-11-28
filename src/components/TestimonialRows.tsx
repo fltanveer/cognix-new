@@ -66,6 +66,10 @@ function Card({ q }: { q: Quote }) {
 export function TestimonialRows() {
   const root = useRef<HTMLElement>(null);
   const [paused, setPaused] = useState(false);
+  // The server HTML carries each quote once; the repeats that make the loop seamless are added in the browser,
+  // so crawlers and text extractors don't read every testimonial four times.
+  const [loop, setLoop] = useState(false);
+  useEffect(() => setLoop(true), []);
 
   useEffect(() => {
     const el = root.current;
@@ -98,20 +102,22 @@ export function TestimonialRows() {
           <div key={ri} className="t-row">
             <div className={`t-track ${ri % 2 ? "reverse" : ""}`} style={{ "--dur": `${speeds[ri % speeds.length]}s` } as React.CSSProperties}>
               <ul className="flex flex-none gap-6 pr-6">
-                {row.items.map((q, i) => (
+                {(loop ? row.items : row.items.slice(0, row.unique)).map((q, i) => (
                   <li key={i} className="flex" aria-hidden={i >= row.unique || undefined}>
                     <Card q={q} />
                   </li>
                 ))}
               </ul>
-              {/* duplicate half for a seamless loop; hidden from assistive tech */}
-              <ul className="t-dup flex flex-none gap-6 pr-6" aria-hidden="true">
-                {row.items.map((q, i) => (
-                  <li key={i} className="flex">
-                    <Card q={q} />
-                  </li>
-                ))}
-              </ul>
+              {/* duplicate half for a seamless loop; hidden from assistive tech, browser-only */}
+              {loop && (
+                <ul className="t-dup flex flex-none gap-6 pr-6" aria-hidden="true">
+                  {row.items.map((q, i) => (
+                    <li key={i} className="flex">
+                      <Card q={q} />
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </div>
         ))}

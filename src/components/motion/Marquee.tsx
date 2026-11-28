@@ -1,17 +1,20 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
 
 /** Infinite marquee whose speed and direction respond to scroll velocity. Pauses offscreen. */
 export function Marquee({ items, className, speed = 40, dots = true }: { items: React.ReactNode[]; className?: string; speed?: number; dots?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
+  // The second copy that makes the loop seamless is added in the browser only: the server HTML lists each item once.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
 
   useGSAP(
     () => {
       const t = track.current;
-      if (!t || prefersReducedMotion()) return;
+      if (!ready || !t || prefersReducedMotion()) return;
       const half = t.scrollWidth / 2;
       const loop = gsap.to(t, { x: -half, duration: half / speed, ease: "none", repeat: -1 });
       let dir = 1;
@@ -39,7 +42,7 @@ export function Marquee({ items, className, speed = 40, dots = true }: { items: 
         st.kill();
       };
     },
-    { scope: root }
+    { scope: root, dependencies: [ready] }
   );
 
   const row = (key: string, hidden?: boolean) => (
@@ -57,7 +60,7 @@ export function Marquee({ items, className, speed = 40, dots = true }: { items: 
     <div ref={root} className={`overflow-hidden ${className ?? ""}`}>
       <div ref={track} className="marquee">
         {row("a")}
-        {row("b", true)}
+        {ready && row("b", true)}
       </div>
     </div>
   );

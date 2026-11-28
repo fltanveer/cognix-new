@@ -10,6 +10,8 @@ import { Faq } from "@/components/Faq";
 import { CtaBand } from "@/components/CtaBand";
 import { BookButton } from "@/components/booking/Booking";
 import { Icon } from "@/components/ui/Icon";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata, serviceLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -18,7 +20,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const s = getService((await params).slug);
   if (!s) return {};
-  return { title: { absolute: s.metaTitle }, description: s.metaDescription, alternates: { canonical: `/services/${s.slug}` } };
+  return pageMetadata({ absoluteTitle: s.metaTitle, description: s.metaDescription, path: `/services/${s.slug}` });
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -110,6 +112,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       </section>
 
       <CtaBand title={`Ready to ${s.cta.toLowerCase()}?`} source={`service-${s.slug}-closing`} />
+      <JsonLd data={serviceLd(s)} />
     </>
   );
 }

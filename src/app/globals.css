@@ -193,6 +193,20 @@ html.js [data-pending] { opacity: 0; }
 .split-line { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .split-word { display: inline-block; will-change: transform; }
 
+/* First-paint intros. Page H1s (SplitHeading trigger="load"), hero copy and PageHero leads animate with CSS
+   from the first frame instead of waiting for hydration, so LCP doesn't depend on JS. --intro-offset is set
+   by the route curtain (template.tsx) on client navigations, so the intro plays after the curtain lifts. */
+@media (prefers-reduced-motion: no-preference) {
+  .split-css .split-word { animation: split-rise 1.05s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--d, 0s) + var(--intro-offset, 0s)); }
+  .intro-rise { animation: intro-rise 1s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--d, 0s) + var(--intro-offset, 0s)); }
+  .intro-fade { animation: intro-fade 1s ease-out both; animation-delay: calc(var(--d, 0s) + var(--intro-offset, 0s)); }
+  .intro-line { animation: intro-line 1.2s cubic-bezier(0.87, 0, 0.13, 1) both; animation-delay: calc(var(--d, 0s) + var(--intro-offset, 0s)); }
+}
+@keyframes split-rise { from { transform: translateY(110%) rotate(2.5deg); } }
+@keyframes intro-rise { from { opacity: 0; transform: translateY(26px); } }
+@keyframes intro-fade { from { opacity: 0; } }
+@keyframes intro-line { from { transform: scaleX(0); } }
+
 /* Blueprint grid behind hero sections */
 .blueprint {
   background-image:
@@ -474,6 +488,8 @@ footer a.social-btn::after { display: none; } /* already 44px; no extra hit area
 .hero-badge-loc { display: inline-flex; align-items: center; gap: 6px; padding-left: 8px; white-space: nowrap; color: var(--ink); }
 .hero-badge-loc svg { width: 15px; height: 15px; color: var(--accent); flex: none; }
 .hero-badge-short { display: none; }
+/* The badge now sits inside the H1 (see Hero.tsx): reset the heading's display type so it renders as before. */
+.hero-kicker { font-weight: 400; letter-spacing: normal; line-height: 1.2; text-wrap: nowrap; width: max-content; max-width: calc(100vw - 2 * var(--gutter)); }
 /* Phones: the full badge must fit one line. Type scales with the viewport (≈60px of fixed padding/icon
    plus ≈22px of text per px of font, with ~8% headroom for wider iOS text rendering). Only screens too
    narrow for an 11px badge (<350px) fall back to "MA, USA". */

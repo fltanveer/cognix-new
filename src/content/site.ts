@@ -1,6 +1,16 @@
 export const site = {
   name: "Cognixlab",
   legalName: "Cognixlab LLC",
+  /** Other spellings people search for. Used in schema so Google ties them to this site, not to look-alike brands. */
+  alternateName: ["CognixLab", "Cognix Lab", "Cognixlab LLC"],
+  /**
+   * The one-line description used in schema and to copy, word for word, into G2, Clutch, GoodFirms, DesignRush,
+   * LinkedIn and the Google Business Profile. Keep every listing identical to this.
+   */
+  description:
+    "Cognixlab is an AI workflow automation and custom software company in Burlington, MA, serving growing companies in Boston and New York. We connect disconnected tools and automate manual work, starting with a fixed-price workflow assessment.",
+  /** Bump when page copy changes. Feeds the sitemap's lastmod for pages that are not dated on their own. */
+  contentUpdated: "2026-11-28",
   url: "https://cognixlab.co",
   email: "contact@cognixlab.co",
   phone: "+1 781 227 5492",
@@ -18,6 +28,15 @@ export const site = {
     instagram: "https://instagram.com/cognixlab.1/",
     facebook: "https://www.facebook.com/Cognixlab.1",
   },
+  /** Third-party profiles of this same company. Listed in schema `sameAs`; their descriptions and address must match this file. */
+  directories: {
+    clutch: "https://clutch.co/profile/cognixlab",
+    g2: "https://www.g2.com/sellers/cognixlab",
+    goodfirms: "https://www.goodfirms.co/company/cognixlab",
+    designrush: "https://www.designrush.com/agency/profile/cognixlab",
+  },
+  /** Cities named in titles and schema. The office is in Burlington; these are the markets served. */
+  serviceAreas: ["Boston", "New York"],
   positioning:
     "Cognixlab helps growing companies in Boston and New York remove manual work and connect disconnected tools, starting with a fixed-price workflow assessment and moving to a focused AI or software pilot only when the numbers justify it.",
 };
@@ -85,7 +104,7 @@ export const services: Service[] = [
       { q: "Where does our data go?", a: "It stays in infrastructure you control or approve. We sign an NDA before discovery, mask personal data before it reaches a model, and never use client data to train anything." },
       { q: "Which tools do you integrate with?", a: "Whatever you run today: CRMs, accounting, inboxes, spreadsheets, document stores and internal databases. If it has an API or an export, we can usually connect it." },
     ],
-    metaTitle: "AI Workflow Automation for Growing Companies | Cognixlab, Boston",
+    metaTitle: "AI Workflow Automation Services in Boston | Cognixlab",
     metaDescription: "Fixed-price workflow assessment, then a measured AI or automation pilot. Cognixlab removes manual work for growing companies in Boston and New York.",
   },
   {
@@ -198,6 +217,10 @@ export type Industry = {
   intro: string;
   problems: string[];
   proofSlugs: string[];
+  /** Page H1: says what we do for this industry, in the words buyers search with. */
+  h1: string;
+  metaTitle: string;
+  metaDescription: string;
 };
 
 export const industries: Industry[] = [
@@ -212,6 +235,9 @@ export const industries: Industry[] = [
       "Delays and disputes from unclear documentation",
     ],
     proofSlugs: ["auto-inspect"],
+    h1: "AI automation for insurance & inspections",
+    metaTitle: "AI Inspection & Claims Automation for Insurers | Cognixlab",
+    metaDescription: "Guided photo capture, AI damage detection and automated inspection reports for insurers and inspection teams. Built and live: Auto Inspect, 1:47 per report.",
   },
   {
     slug: "architecture-construction",
@@ -224,6 +250,9 @@ export const industries: Industry[] = [
       "Disconnected tools between site and office",
     ],
     proofSlugs: ["pknail"],
+    h1: "Scan-to-BIM and workflow software for AEC firms",
+    metaTitle: "Scan-to-BIM & Custom Software for AEC Firms | Cognixlab",
+    metaDescription: "Software that turns site scans into native Revit models and connects field and office tools for architecture, engineering and construction firms.",
   },
   {
     slug: "healthcare-practices",
@@ -236,6 +265,9 @@ export const industries: Industry[] = [
       "Credentials that don't come through online",
     ],
     proofSlugs: ["dr-kibria-seo", "phc-aesthetic"],
+    h1: "Patient visibility for healthcare practices",
+    metaTitle: "Healthcare Practice SEO & Patient Visibility | Cognixlab",
+    metaDescription: "Google, Maps and AI-answer visibility for clinics and specialists. Proof: page one and 150%+ organic growth for a consultant surgeon in four months.",
   },
 ];
 
@@ -276,6 +308,8 @@ export type CaseStudy = {
   results: { value: string; label: string; note?: string }[];
   gallery: { src: string; alt: string; wide?: boolean }[];
   quote?: { text: string; name: string; title: string };
+  /** Search title. Defaults to "<title>: <industry> project". */
+  metaTitle?: string;
   metaDescription: string;
 };
 
@@ -312,6 +346,7 @@ export const cases: CaseStudy[] = [
       { src: "/img/work/auto-inspect-trips.webp", alt: "Auto Inspect trip map and road rewards screens" },
       { src: "/img/work/auto-inspect-field.webp", alt: "Inspector photographing a vehicle interior" },
     ],
+    metaTitle: "Auto Inspect: AI Vehicle Inspection Case Study | Cognixlab",
     metaDescription: "Auto Inspect project: AI vehicle inspection reducing report time from 45 min to 1:47, saving 140 hrs/week across 2,400+ monthly reports.",
   },
   {
@@ -340,6 +375,7 @@ export const cases: CaseStudy[] = [
       { value: "Native", label: "Revit 2026 elements, not imported reference geometry" },
     ],
     gallery: [],
+    metaTitle: "PKNail 2.0: AI Scan-to-Revit Software Case Study | Cognixlab",
     metaDescription: "PKNail 2.0 project: an AI scan-to-Revit engine that converts point clouds into native Revit models in 45 minutes instead of 18 hours. Revit 2026 add-in live.",
   },
   {
@@ -591,6 +627,7 @@ export const cases: CaseStudy[] = [
       { src: "/img/work/kibria-maps.webp", alt: "Google Maps listing for Dr. Kibria" },
       { src: "/img/work/kibria-result.webp", alt: "Analytics review of organic traffic growth", wide: true },
     ],
+    metaTitle: "Dr. Kibria: Healthcare SEO Case Study | Cognixlab",
     metaDescription: "SEO project: 150%+ organic traffic, 45+ extra monthly appointment requests, and page-one rankings for 10+ keywords for a consultant surgeon in four months.",
   },
   {
@@ -921,6 +958,14 @@ export const method = [
 ];
 
 export const homeFaqs = [
+  {
+    q: "What is AI workflow automation?",
+    a: "Software that takes over the repetitive steps between your tools: copying data from one system to another, chasing approvals, building reports and reading documents. Simple rules handle the predictable steps, AI handles the ones that need judgment, such as reading an email or a photo, and your people still make the decisions.",
+  },
+  {
+    q: "What kinds of work can you automate?",
+    a: "Data entry between your CRM, spreadsheets and accounting tools, approvals and follow-ups, weekly reports, document intake and extraction, and field or inspection reports built from photos. If a tool has an API or an export, we can usually connect it.",
+  },
   { q: "What does a first project cost?", a: "Most clients start with a Workflow Assessment at a fixed $4,500, about two weeks. Pilots start from $12,000. The Workflow Review call is free." },
   { q: "How long until something is running?", a: "The assessment ends with a working proof of concept on your data. A production pilot typically takes four to six weeks after that." },
   { q: "How do you handle our data?", a: "NDA before discovery, least-privilege access, personal data masked before it reaches a model, and no training on client data. Details are on our data handling page." },

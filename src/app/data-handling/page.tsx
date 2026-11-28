@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/LegalPage";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "How we handle your data",
   description: "NDAs, access controls, personal-data masking and no training on client data: how Cognixlab handles client data on AI and software projects.",
-  alternates: { canonical: "/data-handling" },
-};
+  path: "/data-handling",
+});
 
 export default function DataHandling() {
   return (

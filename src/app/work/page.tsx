@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { WorkIndex } from "@/components/work/WorkIndex";
 import { CtaBand } from "@/components/CtaBand";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Work: Products, Results, Product Design and Sites",
+export const metadata: Metadata = pageMetadata({
+  title: "Work: AI Automation & Software Case Studies",
   description:
     "Cognixlab work: AI vehicle inspection in under two minutes, a scan-to-Revit engine, page-one SEO results, product design for clients, landing pages and live sites.",
-  alternates: { canonical: "/work" },
-};
+  path: "/work",
+});
 
 export default function WorkPage() {
   return (

@@ -5,12 +5,13 @@ import { PageHero } from "@/components/PageHero";
 import { InlineCalendar } from "@/components/booking/InlineCalendar";
 import { LeadForm } from "@/components/booking/LeadForm";
 import { Reveal } from "@/components/motion/Reveal";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "Contact Cognixlab | Book a Workflow Review | Boston & NYC" },
-  description: "Book a free Workflow Review with Cognixlab or send us a note. We reply within one business day. Based at 23 Marrett Rd, Burlington, MA.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata: Metadata = pageMetadata({
+  absoluteTitle: "Contact Cognixlab | Book a Workflow Review | Boston & NYC",
+  description: `Book a free Workflow Review with Cognixlab or send us a note. We reply within one business day. Based at ${site.address.street}, ${site.address.city}, ${site.address.region}.`,
+  path: "/contact",
+});
 
 const intents: Record<string, string> = {
   assessment: "Workflow Assessment",

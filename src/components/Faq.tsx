@@ -1,9 +1,10 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { BookButton } from "@/components/booking/Booking";
 import { site } from "@/content/site";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
+import { ldJson } from "@/lib/ld";
 import "./faq.css";
 
 type QA = { q: string; a: string };
@@ -27,6 +28,24 @@ export function Faq({ items, title = "Questions operators ask us" }: { items: QA
     },
     { dependencies: [active], scope: card }
   );
+
+  // Closed answers use hidden="until-found": still in the page for crawlers, and the browser opens the right one
+  // when a visitor uses find-in-page or lands from a Google result that links to text inside it (#:~:text=).
+  const list = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const ol = list.current;
+    if (!ol) return;
+    const panels = Array.from(ol.querySelectorAll<HTMLElement>(".faq-inline"));
+    panels.forEach((p, i) => {
+      if (i !== active) p.setAttribute("hidden", "until-found");
+    });
+    const onMatch = (e: Event) => {
+      const i = panels.indexOf(e.target as HTMLElement);
+      if (i >= 0) setActive(i);
+    };
+    panels.forEach((p) => p.addEventListener("beforematch", onMatch));
+    return () => panels.forEach((p) => p.removeEventListener("beforematch", onMatch));
+  }, [active]);
 
   const schema = {
     "@context": "https://schema.org",
@@ -70,7 +89,7 @@ export function Faq({ items, title = "Questions operators ask us" }: { items: QA
           </ul>
         ) : (
           <div className="faq-grid">
-            <ol className="faq-list">
+            <ol ref={list} className="faq-list">
               {items.map((it, i) => {
                 const on = i === active;
                 return (
@@ -126,7 +145,7 @@ export function Faq({ items, title = "Questions operators ask us" }: { items: QA
           </div>
         )}
       </div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(schema) }} />
     </section>
   );
 }

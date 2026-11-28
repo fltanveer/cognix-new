@@ -10,7 +10,8 @@ import { Footer } from "@/components/layout/Footer";
 import { CursorLabel } from "@/components/motion/CursorLabel";
 import { ButtonGlow } from "@/components/motion/ButtonGlow";
 import { SiteChrome } from "@/components/layout/SiteChrome";
-import { SanityLive } from "@/sanity/live";
+import { JsonLd } from "@/components/JsonLd";
+import { siteGraph } from "@/lib/seo";
 
 const onest = Onest({ variable: "--font-onest", subsets: ["latin"], display: "swap" });
 const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap", weight: ["400", "500"] });
@@ -23,49 +24,19 @@ export const metadata: Metadata = {
   },
   description:
     "Cognixlab connects disconnected tools and automates manual work for growing companies in Boston and New York, starting with a fixed-price workflow assessment.",
-  openGraph: { type: "website", siteName: "Cognixlab", locale: "en_US" },
-  twitter: { card: "summary_large_image" },
+  applicationName: site.name,
+  publisher: site.legalName,
+  openGraph: { type: "website", siteName: site.name, locale: "en_US" },
+  twitter: { card: "summary_large_image", site: "@Cognixlab" },
+  // Search Console / Bing ownership tokens, set in Vercel env vars (no code change needed to verify).
+  verification: {
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } } : {}),
+  },
   // Favicons come from src/app/icon.svg, favicon.ico and apple-icon.png (built by scripts/build-favicon.mjs).
 };
 
 export const viewport: Viewport = { themeColor: "#10120d", colorScheme: "dark" };
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${site.url}/#org`,
-      name: site.name,
-      legalName: site.legalName,
-      url: site.url,
-      logo: `${site.url}/brand/cognixlab-logo.webp`,
-      email: site.email,
-      sameAs: Object.values(site.social),
-    },
-    {
-      "@type": "ProfessionalService",
-      "@id": `${site.url}/#local`,
-      name: site.name,
-      url: site.url,
-      telephone: site.phone,
-      email: site.email,
-      parentOrganization: { "@id": `${site.url}/#org` },
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: site.address.street,
-        addressLocality: site.address.city,
-        addressRegion: site.address.region,
-        postalCode: site.address.zip,
-        addressCountry: site.address.country,
-      },
-      areaServed: [
-        { "@type": "City", name: "Boston" },
-        { "@type": "City", name: "New York" },
-      ],
-    },
-  ],
-};
 
 // Marks JS as available so reveal targets can start hidden. If hydration never hands them to GSAP, show them anyway.
 const bootScript = `document.documentElement.classList.add('js');setTimeout(function(){document.querySelectorAll('[data-pending]').forEach(function(e){e.removeAttribute('data-pending')})},4000);`;
@@ -75,7 +46,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${onest.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <JsonLd data={siteGraph()} />
       </head>
       {/* Extensions such as Grammarly add attributes to <body> before React loads; ignore only those. */}
       <body suppressHydrationWarning>
@@ -86,7 +57,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </SiteChrome>
           </BookingProvider>
         </SmoothScroll>
-        <SanityLive />
       </body>
     </html>
   );
