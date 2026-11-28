@@ -18,7 +18,7 @@ export default async function InsightsPage() {
   const [lead, ...rest] = await getPosts();
   return (
     <>
-      <PageHero art="insights" title="Insights" lead="Field notes on AI adoption, automation, product design and getting found." crumbs={[{ label: "Home", href: "/" }, { label: "Insights", href: "/insights" }]} />
+      <PageHero art="insights" kicker="Articles on AI workflow automation, software and UX" title="Insights" lead="Field notes on AI adoption, automation, product design and getting found." crumbs={[{ label: "Home", href: "/" }, { label: "Insights", href: "/insights" }]} />
 
       <section className="pb-[var(--section)]">
         <div className="container-x">

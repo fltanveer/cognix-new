@@ -25,6 +25,8 @@ export function Scramble({ text, className, delay = 0 }: { text: string; classNa
     const st = { trigger: el, start: "top 90%", once: true };
     // the overlay takes over from the start (no visible flash before the trigger); without JS or
     // with reduced motion this never runs and the plain final text shows
+    // The overlay copy is filled in here, not in the server HTML, so crawlers read each value once.
+    fx.textContent = text;
     el.setAttribute("data-fx", "");
     if (wordy) gsap.set(fx, { clipPath: "inset(0 100% 0 0)" });
     const show = () => el.setAttribute("data-fx", "");
@@ -80,9 +82,7 @@ export function Scramble({ text, className, delay = 0 }: { text: string; classNa
   return (
     <span ref={root} className={`scramble ${className ?? ""}`}>
       <span className="scramble__final">{text}</span>
-      <span ref={layer} className="scramble__fx" aria-hidden="true">
-        {text}
-      </span>
+      <span ref={layer} className="scramble__fx" aria-hidden="true" />
     </span>
   );
 }

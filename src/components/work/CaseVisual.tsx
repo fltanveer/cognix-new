@@ -53,7 +53,8 @@ const mod = (v: number, n: number) => ((v % n) + n) % n;
  * the one leaving, the one shown, the one arriving. Each slide only ever moves left;
  * a new one mounts out of sight on the right, the old one unmounts out of sight on the left.
  */
-function Track({ srcs, i }: { srcs: string[]; i: number }) {
+/** `label` names the screenshots for image search; only the slide on show gets it, the hidden neighbours stay decorative. */
+function Track({ srcs, i, label }: { srcs: string[]; i: number; label?: string }) {
   return (
     <div className="cv-track">
       {[i - 1, i, i + 1].map((v) => (
@@ -61,7 +62,7 @@ function Track({ srcs, i }: { srcs: string[]; i: number }) {
         <img
           key={v}
           src={srcs[mod(v, srcs.length)]}
-          alt=""
+          alt={label && v === i ? `${label}, screen ${mod(v, srcs.length) + 1} of ${srcs.length}` : ""}
           decoding="async"
           draggable={false}
           data-current={v === i || undefined}
@@ -75,7 +76,7 @@ function Track({ srcs, i }: { srcs: string[]; i: number }) {
 /** Rotate a list so each phone starts on a different screen. */
 const rot = <T,>(arr: T[], by: number) => arr.map((_, k) => arr[(k + by) % arr.length]);
 
-function Phones({ v, variant }: { v: Extract<Visual, { kind: "phones" }>; variant: Variant }) {
+function Phones({ v, variant, label }: { v: Extract<Visual, { kind: "phones" }>; variant: Variant; label: string }) {
   return (
     <Stage fill {...stageSize(variant)} initial={initial} poster={poster} script={stepper(2600)} className="cv">
       {(s, _rect, layout) => {
@@ -98,7 +99,7 @@ function Phones({ v, variant }: { v: Extract<Visual, { kind: "phones" }>; varian
               <div key={p.k} className={`cv-phone cv-phone--${p.k}`} style={{ left: p.x, top: p.y, ["--lag" as string]: p.lag }}>
                 <Phone width={p.pw} frame="pro" status={false} dark={v.dark}>
                   <div className="cv-screen">
-                    <Track srcs={p.list.slice(0, 4)} i={s.i} />
+                    <Track srcs={p.list.slice(0, 4)} i={s.i} label={p.k === "c" ? label : undefined} />
                   </div>
                 </Phone>
               </div>
@@ -110,7 +111,7 @@ function Phones({ v, variant }: { v: Extract<Visual, { kind: "phones" }>; varian
   );
 }
 
-function AppWindow({ v, variant }: { v: Extract<Visual, { kind: "window" }>; variant: Variant }) {
+function AppWindow({ v, variant, label }: { v: Extract<Visual, { kind: "window" }>; variant: Variant; label: string }) {
   return (
     <Stage fill {...stageSize(variant)} initial={initial} poster={poster} script={stepper(3000)} className="cv">
       {(s, _rect, layout) => {
@@ -120,7 +121,7 @@ function AppWindow({ v, variant }: { v: Extract<Visual, { kind: "window" }>; var
           <div className="cv-scene" data-on={s.on || undefined}>
             <Window title={v.title} className="cv-win cv-win--hero" style={{ left: inset, top: inset, width: hero ? 1220 : 780, height: hero ? 760 : 520 }}>
               <div className="cv-winbody">
-                <Track srcs={v.screens} i={s.i} />
+                <Track srcs={v.screens} i={s.i} label={label} />
               </div>
             </Window>
           </div>
@@ -178,7 +179,7 @@ function Pages({ v, variant }: { v: Extract<Visual, { kind: "pages" }>; variant:
                   <Scroll name={`pg${k}`} bar="overlay" className="cv-pagebody">
                     <div className="cv-pagewrap">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.src} alt="" decoding="async" draggable={false} className="cv-page" />
+                      <img src={p.src} alt={`${p.title ?? p.url ?? "Website"}: full page screenshot`} decoding="async" draggable={false} className="cv-page" />
                       {STOPS.map((f, idx) => (
                         <span key={idx} className="cv-mark" data-target={`pg${k}-${idx}`} style={{ top: `${f * reach * 100}%` }} />
                       ))}
@@ -197,8 +198,8 @@ function Pages({ v, variant }: { v: Extract<Visual, { kind: "pages" }>; variant:
 export function CaseVisual({ visual, variant = "card", alt }: { visual: Visual; variant?: Variant; alt: string }) {
   return (
     <div className={`cv-host cv-host--${variant}`} role="img" aria-label={alt} style={{ ["--cv-ground" as string]: visual.ground }}>
-      {visual.kind === "phones" && <Phones v={visual} variant={variant} />}
-      {visual.kind === "window" && <AppWindow v={visual} variant={variant} />}
+      {visual.kind === "phones" && <Phones v={visual} variant={variant} label={alt} />}
+      {visual.kind === "window" && <AppWindow v={visual} variant={variant} label={alt} />}
       {visual.kind === "pages" && <Pages v={visual} variant={variant} />}
     </div>
   );

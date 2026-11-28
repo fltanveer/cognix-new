@@ -14,6 +14,7 @@ export default function IndustriesPage() {
   return (
     <>
       <PageHero art="industries"
+        kicker="AI automation for insurance, AEC and healthcare"
         title="Industries we know from the inside"
         lead="We focus where we have shipped real work. If you’re outside these, we’ll still take the Workflow Review call and tell you honestly whether we’re the right fit."
         crumbs={[{ label: "Home", href: "/" }, { label: "Industries", href: "/industries" }]}

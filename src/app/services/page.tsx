@@ -18,6 +18,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero art="services"
+        kicker="AI automation, custom software and UX services"
         title="Three services. One goal: less manual work."
         lead="Most clients start with automation and add the rest only when it helps. Each service has a fixed first step, a clear deliverable and a price signal before you talk to us. SEO & Growth is an add-on for healthcare practices."
         crumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }]}

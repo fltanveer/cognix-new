@@ -7,6 +7,7 @@ import { breadcrumbLd } from "@/lib/seo";
 
 export function PageHero({
   title,
+  kicker,
   lead,
   crumbs,
   children,
@@ -14,6 +15,8 @@ export function PageHero({
   art,
 }: {
   title: string;
+  /** Search phrase shown as a small line at the top of the H1, so a slogan title still has the keyword in the H1. */
+  kicker?: string;
   lead?: string;
   crumbs?: { label: string; href: string }[];
   children?: React.ReactNode;
@@ -40,7 +43,15 @@ export function PageHero({
               </ol>
             </Reveal>
           )}
-          <SplitHeading as="h1" trigger="load" delay={0.1} text={title} className={`t-d1 ${wide ? "max-w-[22ch]" : "max-w-[16ch]"}`} />
+          <SplitHeading
+            as="h1"
+            trigger="load"
+            delay={0.1}
+            text={title}
+            kickerText={kicker}
+            kicker={kicker ? <span className="page-kicker intro-rise">{kicker}</span> : undefined}
+            className={`t-d1 ${wide ? "max-w-[22ch]" : "max-w-[16ch]"}`}
+          />
           {lead && (
             <Reveal variant="rise" intro delay={0.3} className="mt-8 max-w-[58ch]">
               <p className="t-lead text-[var(--ink-2)]">{lead}</p>

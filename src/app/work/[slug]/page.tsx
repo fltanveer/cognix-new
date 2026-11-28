@@ -27,6 +27,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: c.metaDescription,
     path: `/work/${c.slug}`,
     images: c.cover ? [c.cover] : undefined,
+    // Design samples are concepts, not client work: keep them on the site but out of search results.
+    noindex: c.sample,
   });
 }
 

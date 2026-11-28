@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { services, getService, getCase } from "@/content/site";
+import { services, industries, getService, getCase } from "@/content/site";
+import { getPosts } from "@/content/insights";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitHeading } from "@/components/motion/SplitHeading";
@@ -11,7 +12,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { BookButton } from "@/components/booking/Booking";
 import { Icon } from "@/components/ui/Icon";
 import { JsonLd } from "@/components/JsonLd";
-import { pageMetadata, serviceLd } from "@/lib/seo";
+import { pageMetadata, serviceLd, relatedService } from "@/lib/seo";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -28,10 +29,12 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (!s) notFound();
   const proof = getCase(s.proofSlug)!;
   const others = services.filter((o) => o.slug !== s.slug);
+  const forIndustries = industries.filter((i) => i.serviceSlugs.includes(s.slug));
+  const reading = (await getPosts()).filter((p) => relatedService(p.category).slug === s.slug).slice(0, 3);
 
   return (
     <>
-      <PageHero art={`service-${s.slug}`} title={s.name} lead={s.problem} crumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: s.name, href: `/services/${s.slug}` }]}>
+      <PageHero art={`service-${s.slug}`} kicker={s.h1} title={s.name} lead={s.problem} crumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: s.name, href: `/services/${s.slug}` }]}>
         <div className="flex flex-wrap items-center gap-4">
           <BookButton source={`service-${s.slug}`}>{s.cta}</BookButton>
           <span className="font-mono text-[13px] text-[var(--ink-2)]">{s.priceSignal}</span>
@@ -96,9 +99,38 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <Faq items={s.faqs} title={`${s.name}: questions`} />
 
-      <section className="tone-light -mt-px pb-14" aria-label="Other services">
-        <div className="container-x">
-          <div className="text-[14px] text-[var(--ink-3)]">Other services</div>
+      <section className="tone-light -mt-px pb-14" aria-label="Related pages">
+        <div className="container-x grid gap-10">
+          {forIndustries.length > 0 && (
+            <div>
+              <h2 className="text-[14px] font-normal text-[var(--ink-3)]">Industries we do this for</h2>
+              <ul className="mt-4 flex flex-wrap gap-3">
+                {forIndustries.map((i) => (
+                  <li key={i.slug}>
+                    <Link href={`/industries/${i.slug}`} className="btn btn-ghost btn-sm">
+                      {i.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {reading.length > 0 && (
+            <div>
+              <h2 className="text-[14px] font-normal text-[var(--ink-3)]">Related reading</h2>
+              <ul className="mt-4 grid gap-3 md:grid-cols-3">
+                {reading.map((p) => (
+                  <li key={p.slug}>
+                    <Link href={`/insights/${p.slug}`} className="link-u text-[17px] leading-snug">
+                      {p.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <div>
+          <h2 className="text-[14px] font-normal text-[var(--ink-3)]">Other services</h2>
           <ul className="mt-4 flex flex-wrap gap-3">
             {others.map((o) => (
               <li key={o.slug}>
@@ -108,6 +140,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               </li>
             ))}
           </ul>
+          </div>
         </div>
       </section>
 

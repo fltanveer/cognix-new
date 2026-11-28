@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { industries, getCase } from "@/content/site";
+import { industries, getCase, getService } from "@/content/site";
+import { getPosts } from "@/content/insights";
+import { Faq } from "@/components/Faq";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/motion/Reveal";
 import { CaseCard } from "@/components/work/CaseCard";
 import { CtaBand } from "@/components/CtaBand";
 import { BookButton } from "@/components/booking/Booking";
 import { JsonLd } from "@/components/JsonLd";
-import { pageMetadata, industryServiceLd } from "@/lib/seo";
+import { pageMetadata, industryServiceLd, relatedService } from "@/lib/seo";
 
 export function generateStaticParams() {
   return industries.map((i) => ({ slug: i.slug }));
@@ -25,10 +28,12 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
   const ind = industries.find((i) => i.slug === slug);
   if (!ind) notFound();
   const proof = ind.proofSlugs.map(getCase).filter(Boolean);
+  const svc = ind.serviceSlugs.map(getService).filter(Boolean);
+  const reading = (await getPosts()).filter((p) => ind.serviceSlugs.includes(relatedService(p.category).slug)).slice(0, 3);
 
   return (
     <>
-      <PageHero art={`industry-${ind.slug}`} title={ind.h1} lead={ind.intro} crumbs={[{ label: "Home", href: "/" }, { label: "Industries", href: "/industries" }, { label: ind.name, href: `/industries/${ind.slug}` }]}>
+      <PageHero art={`industry-${ind.slug}`} kicker={ind.h1} title={ind.name} lead={ind.intro} crumbs={[{ label: "Home", href: "/" }, { label: "Industries", href: "/industries" }, { label: ind.name, href: `/industries/${ind.slug}` }]}>
         <BookButton source={`industry-${ind.slug}`} />
       </PageHero>
       <section className="section pt-0" aria-labelledby="probs">
@@ -57,6 +62,42 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+      <Faq items={ind.faqs} title={`${ind.name}: questions`} />
+      <section className="tone-light -mt-px pb-14" aria-label="Related pages">
+        <div className="container-x grid gap-10">
+          <div>
+            <h2 className="text-[14px] font-normal text-[var(--ink-3)]">Services for {ind.name.toLowerCase()}</h2>
+            <ul className="mt-4 flex flex-wrap gap-3">
+              {svc.map((s) => (
+                <li key={s!.slug}>
+                  <Link href={`/services/${s!.slug}`} className="btn btn-ghost btn-sm">
+                    {s!.name}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/pricing" className="btn btn-ghost btn-sm">
+                  Pricing
+                </Link>
+              </li>
+            </ul>
+          </div>
+          {reading.length > 0 && (
+            <div>
+              <h2 className="text-[14px] font-normal text-[var(--ink-3)]">Related reading</h2>
+              <ul className="mt-4 grid gap-3 md:grid-cols-3">
+                {reading.map((p) => (
+                  <li key={p.slug}>
+                    <Link href={`/insights/${p.slug}`} className="link-u text-[17px] leading-snug">
+                      {p.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
       <CtaBand source={`industry-${ind.slug}-closing`} />

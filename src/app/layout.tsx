@@ -19,7 +19,7 @@ const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], dis
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "AI Workflow Automation & Custom Software | Cognixlab, Boston & NYC",
+    default: "AI Workflow Automation & Custom Software | Cognixlab",
     template: "%s | Cognixlab",
   },
   description:

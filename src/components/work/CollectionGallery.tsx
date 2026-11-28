@@ -52,12 +52,13 @@ export function CollectionGallery({ items, kind }: { items: CollectionItem[]; ki
     if (!open) lenis?.start();
   }, [open, lenis]);
 
-  // Three columns on desktop, two on tablet, one on phones: distributed round-robin so reading order holds.
+  // Three columns on desktop, distributed round-robin. Rendered once: on smaller screens the columns dissolve in CSS
+  // and each tile's `order` puts it back in sequence, so crawlers and screen readers see every tile a single time.
   const cols = (n: number) => Array.from({ length: n }, (_, c) => items.filter((_, i) => i % n === c));
 
   // The first row is above the fold: load it first (fixes the LCP warning).
   const tile = (it: CollectionItem) => (
-    <figure key={it.name} data-tile="" className="cg-tile">
+    <figure key={it.name} data-tile="" className="cg-tile" style={{ order: items.indexOf(it) }}>
       <button type="button" className="cg-frame group" onClick={() => setOpen(it)} aria-label={`Open the full ${it.name} page`}>
         <span className="cg-chrome" aria-hidden="true">
           <i />
@@ -98,24 +99,13 @@ export function CollectionGallery({ items, kind }: { items: CollectionItem[]; ki
 
   return (
     <div ref={root} className="cg">
-      {/* desktop: 3 staggered columns */}
-      <div className="cg-grid cg-grid--3">
+      <div className="cg-grid">
         {cols(3).map((col, c) => (
           <div key={c} data-col={c === 1 ? 1.4 : c === 2 ? 0.6 : 0} className={`cg-col cg-col--${c}`}>
             {col.map(tile)}
           </div>
         ))}
       </div>
-      {/* tablet: 2 staggered columns */}
-      <div className="cg-grid cg-grid--2">
-        {cols(2).map((col, c) => (
-          <div key={c} className={`cg-col cg-col--${c}`}>
-            {col.map(tile)}
-          </div>
-        ))}
-      </div>
-      {/* phones: one column */}
-      <div className="cg-grid cg-grid--1">{items.map(tile)}</div>
 
       <dialog ref={dialog} className="cg-view" data-lenis-prevent="" onClose={() => setOpen(null)} onClick={(e) => e.target === dialog.current && setOpen(null)} aria-label={open ? `${open.name}, full page` : undefined}>
         {open && (

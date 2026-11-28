@@ -33,6 +33,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero art="about"
+        kicker="About Cognixlab: AI automation studio in Burlington, MA"
         title="A studio for operators who are tired of duct tape."
         lead="Cognixlab is an AI workflow automation and custom software company. We help startups and established companies remove manual work by connecting their tools, automating the steps between them and building software where nothing off the shelf fits. Practical, measurable, and honest about what AI can and can’t do."
         crumbs={[{ label: "Home", href: "/" }, { label: "About", href: "/about" }]}

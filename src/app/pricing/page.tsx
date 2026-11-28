@@ -28,6 +28,7 @@ export default function PricingPage() {
   return (
     <>
       <PageHero art="pricing"
+        kicker="AI automation pricing"
         title="Practical AI, scoped and priced up front."
         lead="Four stops. You see evidence at each one before you commit to the next."
         crumbs={[{ label: "Home", href: "/" }, { label: "Pricing", href: "/pricing" }]}

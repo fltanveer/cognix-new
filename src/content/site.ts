@@ -10,7 +10,7 @@ export const site = {
   description:
     "Cognixlab is an AI workflow automation and custom software company in Burlington, MA, serving growing companies in Boston and New York. We connect disconnected tools and automate manual work, starting with a fixed-price workflow assessment.",
   /** Bump when page copy changes. Feeds the sitemap's lastmod for pages that are not dated on their own. */
-  contentUpdated: "2026-11-28",
+  contentUpdated: "2026-11-29",
   url: "https://cognixlab.co",
   email: "contact@cognixlab.co",
   phone: "+1 781 227 5492",
@@ -54,6 +54,8 @@ export const nav = [
 export type Service = {
   slug: string;
   name: string;
+  /** Search phrase buyers use: leads the page H1 as its kicker line, above the service name. */
+  h1: string;
   short: string;
   problem: string;
   pain: string[];
@@ -74,6 +76,7 @@ export const services: Service[] = [
   {
     slug: "ai-automation",
     name: "AI & Workflow Automation",
+    h1: "AI workflow automation services for Boston companies",
     short: "Find the manual steps that cost you most, then automate the ones where the numbers work.",
     problem: "Your team re-keys the same data into three systems, chases approvals in email, and builds the weekly report by hand.",
     pain: [
@@ -103,6 +106,9 @@ export const services: Service[] = [
       { q: "What if AI isn't the right fix?", a: "Then we say so in the assessment. A lot of manual work disappears with a better integration or a simple rule, and that is cheaper to build and run." },
       { q: "Where does our data go?", a: "It stays in infrastructure you control or approve. We sign an NDA before discovery, mask personal data before it reaches a model, and never use client data to train anything." },
       { q: "Which tools do you integrate with?", a: "Whatever you run today: CRMs, accounting, inboxes, spreadsheets, document stores and internal databases. If it has an API or an export, we can usually connect it." },
+      { q: "How much does AI workflow automation cost?", a: "Most clients start with a Workflow Assessment at a fixed $4,500, about two weeks. A pilot that automates one workflow end to end starts from $12,000, and multi-workflow implementation starts from $25,000. The first Workflow Review call is free." },
+      { q: "How long until an automation is running?", a: "The two-week assessment ends with a working proof of concept on your own data. A production pilot then takes four to six weeks, measured against the baseline we recorded in the assessment." },
+      { q: "What happens after the pilot?", a: "We extend to the next workflow only when the pilot pays for itself. Larger rollouts run three to six months, and ongoing support is a monthly retainer sized to the systems we built." },
     ],
     metaTitle: "AI Workflow Automation Services in Boston | Cognixlab",
     metaDescription: "Fixed-price workflow assessment, then a measured AI or automation pilot. Cognixlab removes manual work for growing companies in Boston and New York.",
@@ -110,6 +116,7 @@ export const services: Service[] = [
   {
     slug: "custom-software",
     name: "Custom Software",
+    h1: "Custom software development for Boston companies",
     short: "Software that fits how your business actually runs, and talks to everything else you use.",
     problem: "Off-the-shelf tools cover 80% of the job. Your team covers the other 20% with spreadsheets and workarounds.",
     pain: [
@@ -136,6 +143,9 @@ export const services: Service[] = [
     faqs: [
       { q: "Do we own the code?", a: "Yes. You own the code and the infrastructure accounts. We work in your repositories from day one." },
       { q: "Can you take over an existing product?", a: "Yes. We start with a short technical review so you know what you're inheriting before we commit to a plan." },
+      { q: "How is a custom software project priced?", a: "In fixed milestones, priced after a two-week scoping phase that produces the architecture, a clickable prototype and the milestone plan. You know the cost of each stage before it starts." },
+      { q: "How long does a build take?", a: "Most builds run one to four months after scoping, in two-week increments with a working demo at the end of each. Launch is staged, with monitoring and a support plan." },
+      { q: "Can you add AI to software we already have?", a: "Yes, where it earns its place: computer vision, document extraction and retrieval over your own data. PKNail 2.0 is an example, an AI engine that writes native Revit models from site scans." },
     ],
     metaTitle: "Custom Software & AI Product Development | Cognixlab, Boston",
     metaDescription: "Custom web, mobile and desktop software with AI built in where it pays off. Fixed milestones, your code, built by Cognixlab in Burlington, MA.",
@@ -143,6 +153,7 @@ export const services: Service[] = [
   {
     slug: "product-ux",
     name: "Product & UX Design",
+    h1: "Product and UX design for SaaS and internal tools",
     short: "Your product works, but people still struggle with it. We find where and fix it.",
     problem: "Sign-ups don't activate, support tickets repeat the same question, and the team argues about the roadmap without data.",
     pain: [
@@ -167,6 +178,9 @@ export const services: Service[] = [
     cta: "Book a UX review",
     faqs: [
       { q: "Do you only design, or build too?", a: "Both. Our designers and engineers work in the same team, so what we design is what ships." },
+      { q: "What does a UX review include?", a: "A review of your key flows with prioritized issues and an analytics read-out, delivered in the first week. From there we can run user interviews, redesign the flows and test them as a Figma prototype." },
+      { q: "How long does a redesign take?", a: "Research, redesign and prototype testing usually take two to four weeks after the review. A design system your developers can build from follows from week five." },
+      { q: "How is product design priced?", a: "Per product, after a free UX review call. Past engagements have run from three weeks for a single landing page to eleven months for a full SaaS workspace." },
     ],
     metaTitle: "Product & UX Design for SaaS and Internal Tools | Cognixlab",
     metaDescription: "UX reviews, research and product design that improve adoption of software people already pay for. Cognixlab, Burlington, MA.",
@@ -174,6 +188,7 @@ export const services: Service[] = [
   {
     slug: "seo-growth",
     name: "SEO & Growth",
+    h1: "SEO and AI search visibility for healthcare practices",
     addon: { label: "Add-on for healthcare practices" },
     short: "Make sure the right people find you, on Google, Maps and AI answer engines.",
     problem: "You're good at what you do, but competitors with weaker work show up first when buyers search.",
@@ -200,9 +215,13 @@ export const services: Service[] = [
     cta: "Get a visibility check",
     faqs: [
       { q: "Is SEO still worth it with AI search?", a: "Yes. AI answer engines draw on the same signals: clear pages, real expertise and consistent business data. We optimize for both." },
+      { q: "Who is this service for?", a: "Clinics, surgeons and specialist practices that need patients to find and trust them. SEO is an add-on to our automation and software work, focused on healthcare, where we have measured results." },
+      { q: "How long until we see results?", a: "Month one is the audit, technical fixes and a search intent map. Content, local SEO and authority work follow in months two to four. For Dr. Kibria, a consultant surgeon, that produced 150%+ organic traffic growth and page one for 10+ keywords in four months." },
+      { q: "Do you handle Google Maps and the Business Profile?", a: "Yes. Local SEO and Google Business Profile optimization are part of every program, because most patients compare practices on Maps before they call." },
+      { q: "How do you report progress?", a: "Monthly, tied to leads and appointment requests rather than rankings alone. Rankings and AI Overview mentions are tracked, but they are a means, not the goal." },
     ],
-    metaTitle: "SEO, Local SEO & AI Search Visibility | Cognixlab, Boston",
-    metaDescription: "Technical SEO, local SEO and content that gets you found on Google, Maps and AI answer engines. Measured by leads, not vanity rankings.",
+    metaTitle: "Healthcare SEO in Boston: Local & AI Search | Cognixlab",
+    metaDescription: "SEO for healthcare practices: technical fixes, Google Maps and content that gets you found in search and AI answers. Measured by appointment requests.",
   },
 ];
 
@@ -217,7 +236,10 @@ export type Industry = {
   intro: string;
   problems: string[];
   proofSlugs: string[];
-  /** Page H1: says what we do for this industry, in the words buyers search with. */
+  /** Services this industry usually buys, by slug: linked from the page. */
+  serviceSlugs: string[];
+  faqs: { q: string; a: string }[];
+  /** Search phrase for this industry: leads the page H1 as its kicker line, above the industry name. */
   h1: string;
   metaTitle: string;
   metaDescription: string;
@@ -235,7 +257,14 @@ export const industries: Industry[] = [
       "Delays and disputes from unclear documentation",
     ],
     proofSlugs: ["auto-inspect"],
-    h1: "AI automation for insurance & inspections",
+    serviceSlugs: ["ai-automation", "custom-software"],
+    faqs: [
+      { q: "What does Auto Inspect do?", a: "It guides a field agent or policyholder through four phone photos of a vehicle, checks the photos for quality, detects and annotates damage with AI, and issues a time-stamped PDF report in about 1 minute 47 seconds, down from 45 minutes of manual drafting. It handles 2,400+ reports a month." },
+      { q: "Can non-technical field agents use it?", a: "Yes. The capture flow tells people which angle to shoot and rejects unusable photos on the spot, so agents complete inspections without training." },
+      { q: "How do you deal with edited or reused photos?", a: "Every report is time-stamped and the photo metadata is validated, which makes the evidence tamper-evident and cuts disputes over what the vehicle looked like." },
+      { q: "Can you automate our claims workflow, not just inspections?", a: "Usually. We start with a Workflow Assessment that maps the inspection-to-claim process, prices each manual step and tells you which ones are worth automating first." },
+    ],
+    h1: "AI vehicle inspection and claims automation for insurers",
     metaTitle: "AI Inspection & Claims Automation for Insurers | Cognixlab",
     metaDescription: "Guided photo capture, AI damage detection and automated inspection reports for insurers and inspection teams. Built and live: Auto Inspect, 1:47 per report.",
   },
@@ -250,7 +279,14 @@ export const industries: Industry[] = [
       "Disconnected tools between site and office",
     ],
     proofSlugs: ["pknail"],
-    h1: "Scan-to-BIM and workflow software for AEC firms",
+    serviceSlugs: ["custom-software", "ai-automation"],
+    faqs: [
+      { q: "What is scan-to-BIM automation?", a: "Software that reads a laser scan of a building, extracts walls, openings and plan geometry, and writes the model for you instead of a modeler tracing the point cloud by hand. PKNail 2.0 cuts that from about 18 hours per floor to 45 minutes." },
+      { q: "Does it work inside Revit?", a: "Yes. PKNail 2.0 runs as a Revit 2026 add-in and creates native Revit elements, not imported reference geometry, so the model is ready to design on." },
+      { q: "How accurate is the generated model?", a: "We tuned the extraction against ground-truth scans to 99%+ geometric accuracy. Modelers still review the result, but they review instead of redraw." },
+      { q: "Can you connect our field and office tools as well?", a: "Yes. Custom integrations between survey, design and project tools are standard custom software work for us, built through each tool's API." },
+    ],
+    h1: "Scan-to-BIM automation and workflow software for AEC firms",
     metaTitle: "Scan-to-BIM & Custom Software for AEC Firms | Cognixlab",
     metaDescription: "Software that turns site scans into native Revit models and connects field and office tools for architecture, engineering and construction firms.",
   },
@@ -265,8 +301,15 @@ export const industries: Industry[] = [
       "Credentials that don't come through online",
     ],
     proofSlugs: ["dr-kibria-seo", "phc-aesthetic"],
-    h1: "Patient visibility for healthcare practices",
-    metaTitle: "Healthcare Practice SEO & Patient Visibility | Cognixlab",
+    serviceSlugs: ["seo-growth"],
+    faqs: [
+      { q: "What results have you delivered for a practice?", a: "For Dr. Kibria, a consultant general, vascular and laparoscopic surgeon, four months of work produced 150%+ organic traffic growth, page one on Google for 10+ high-intent keywords and 45+ extra appointment requests each month." },
+      { q: "Do you work on Google Maps?", a: "Yes. Google Business Profile optimization and local SEO are core to the work, because patients compare practices on Maps before they call." },
+      { q: "What about social media search?", a: "Where patients search there, yes. For PHC Aesthetic & Derma Care we built treatment-led, location-focused Facebook content that now appears for searches such as PRP treatment in Banani." },
+      { q: "Will our practice show up in AI answers like ChatGPT?", a: "AI answer engines draw on the same signals as search: clear service pages, visible credentials and consistent practice details across the web. We build those, then track AI Overview mentions alongside rankings." },
+    ],
+    h1: "Patient acquisition SEO for healthcare practices",
+    metaTitle: "Patient Acquisition SEO for Healthcare Practices | Cognixlab",
     metaDescription: "Google, Maps and AI-answer visibility for clinics and specialists. Proof: page one and 150%+ organic growth for a consultant surgeon in four months.",
   },
 ];
@@ -339,7 +382,7 @@ export const cases: CaseStudy[] = [
     results: [
       { value: "45m → 1:47", label: "time per inspection report, down from 45 min manual drafting" },
       { value: "2,400+", label: "automated inspection reports processed each month" },
-      { value: "140 hrs", label: "saved each week across field adjusters & claims review" },
+      { value: "140+ hrs", label: "saved each week across field adjusters & claims review" },
     ],
     gallery: [
       { src: "/img/work/auto-inspect-screens.webp", alt: "Auto Inspect screens: welcome, vehicle details, guided capture and policy activation", wide: true },
@@ -347,7 +390,7 @@ export const cases: CaseStudy[] = [
       { src: "/img/work/auto-inspect-field.webp", alt: "Inspector photographing a vehicle interior" },
     ],
     metaTitle: "Auto Inspect: AI Vehicle Inspection Case Study | Cognixlab",
-    metaDescription: "Auto Inspect project: AI vehicle inspection reducing report time from 45 min to 1:47, saving 140 hrs/week across 2,400+ monthly reports.",
+    metaDescription: "Auto Inspect project: AI vehicle inspection reducing report time from 45 min to 1:47, saving 140+ hrs/week across 2,400+ monthly reports.",
   },
   {
     slug: "pknail",

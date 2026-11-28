@@ -489,6 +489,8 @@ footer a.social-btn::after { display: none; } /* already 44px; no extra hit area
 .hero-badge-loc svg { width: 15px; height: 15px; color: var(--accent); flex: none; }
 .hero-badge-short { display: none; }
 /* The badge now sits inside the H1 (see Hero.tsx): reset the heading's display type so it renders as before. */
+/* Inner-page H1 kicker: the search phrase, small and quiet above the slogan. */
+.page-kicker { display: block; margin-bottom: 1.25rem; font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 13px; font-weight: 400; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; text-wrap: balance; color: var(--ink-2); }
 .hero-kicker { font-weight: 400; letter-spacing: normal; line-height: 1.2; text-wrap: nowrap; width: max-content; max-width: calc(100vw - 2 * var(--gutter)); }
 /* Phones: the full badge must fit one line. Type scales with the viewport (≈60px of fixed padding/icon
    plus ≈22px of text per px of font, with ~8% headroom for wider iOS text rendering). Only screens too

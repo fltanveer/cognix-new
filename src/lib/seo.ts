@@ -29,9 +29,13 @@ type PageMetaInput = {
   publishedTime?: string;
   modifiedTime?: string;
   authors?: string[];
+  /** Keep the page out of search results (still crawlable, links still followed). */
+  noindex?: boolean;
 };
 
-export function pageMetadata({ title, absoluteTitle, description, path, images, type = "website", publishedTime, modifiedTime, authors }: PageMetaInput): Metadata {
+export function pageMetadata({ title, absoluteTitle, description, path, images, type = "website", publishedTime, modifiedTime, authors, noindex }: PageMetaInput): Metadata {
+  // A page's own openGraph replaces the root one, which drops the default share image; put it back.
+  images = images?.length ? images : ["/opengraph-image"];
   const openGraph: NonNullable<Metadata["openGraph"]> =
     type === "article"
       ? { type: "article", url: path, siteName: site.name, locale: "en_US", publishedTime, modifiedTime, authors, ...(images ? { images } : {}) }
@@ -41,6 +45,7 @@ export function pageMetadata({ title, absoluteTitle, description, path, images, 
     description,
     alternates: { canonical: path },
     openGraph,
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
