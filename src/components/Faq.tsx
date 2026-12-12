@@ -69,7 +69,7 @@ export function Faq({ items, title = "Questions operators ask us" }: { items: QA
           <p className="max-w-[40ch] text-[var(--ink-2)]">
             Straight answers to what people ask before the first call. Not covered here?{" "}
             <a href={`mailto:${site.email}`} className="link-u text-[var(--ink)]">
-              Email us
+              Email {site.email}
             </a>{" "}
             and we reply within one business day.
           </p>

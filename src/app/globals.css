@@ -199,11 +199,14 @@ html.js [data-pending] { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .split-css .split-word { animation: split-rise 1.05s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--d, 0s) + var(--intro-offset, 0s)); }
   .intro-rise { animation: intro-rise 1s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--d, 0s) + var(--intro-offset, 0s)); }
+  .intro-slide { animation: intro-slide 1s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: var(--intro-offset, 0s); }
   .intro-fade { animation: intro-fade 1s ease-out both; animation-delay: calc(var(--d, 0s) + var(--intro-offset, 0s)); }
   .intro-line { animation: intro-line 1.2s cubic-bezier(0.87, 0, 0.13, 1) both; animation-delay: calc(var(--d, 0s) + var(--intro-offset, 0s)); }
 }
 @keyframes split-rise { from { transform: translateY(110%) rotate(2.5deg); } }
 @keyframes intro-rise { from { opacity: 0; transform: translateY(26px); } }
+/* No fade: text and covers that use this are readable in the very first frame, so they count as the page's LCP. */
+@keyframes intro-slide { from { transform: translateY(18px); } }
 @keyframes intro-fade { from { opacity: 0; } }
 @keyframes intro-line { from { transform: scaleX(0); } }
 

@@ -23,7 +23,7 @@ export default async function InsightsPage() {
       <section className="pb-[var(--section)]">
         <div className="container-x">
           {lead ? (
-          <Reveal variant="clip">
+          <Reveal intro paint>
             <Link href={`/insights/${lead.slug}`} data-cursor="Read" className="group grid gap-8 md:grid-cols-[1.3fr_1fr] md:items-end">
               <div className="media-frame aspect-[16/10]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -22,7 +22,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   absoluteTitle: "AI Workflow Automation & Custom Software | Cognixlab",
   description:
-    "Cognixlab connects disconnected tools and automates manual work for growing companies in Boston and New York, starting with a fixed-price workflow assessment.",
+    "AI workflow automation and custom software for growing companies in Boston and New York. Start with a fixed-price, two-week workflow assessment.",
   path: "/",
 });
 

@@ -9,12 +9,27 @@ import { Magnetic } from "@/components/motion/Magnetic";
 import { BookButton } from "@/components/booking/Booking";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { site } from "@/content/site";
-import { PhoneInHand } from "@/components/phone/PhoneInHand";
 import { MapPin } from "lucide-react";
 
 // Three.js (~140 kB gzipped) loads only once the page has finished loading and the main thread is idle, so it never
 // competes with hydration or the first paint. Data-saver connections get the static lanes instead.
 const SignalField = dynamic(() => import("@/components/hero/SignalField").then((m) => m.SignalField), { ssr: false });
+
+// The phone mockup is decorative and desktop-only. Loading it on the client for wide screens keeps its markup and sample
+// text ("Invoice #2210 matched"…) out of the page HTML, and saves phones from building something they never show.
+const PhoneInHand = dynamic(() => import("@/components/phone/PhoneInHand").then((m) => m.PhoneInHand), { ssr: false });
+
+function DesktopPhone() {
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setWide(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  return wide ? <PhoneInHand /> : null;
+}
 
 const lanes: React.CSSProperties = {
   backgroundImage:
@@ -108,7 +123,7 @@ export function Hero() {
 
       {/* Right side: a hand holding the product, its feed scrolling live; the wrist rises from the hero's bottom edge. */}
       <div data-reel="" className="hero-phone">
-        <PhoneInHand />
+        <DesktopPhone />
       </div>
 
       <div data-hero-copy="" className="container-x relative">
@@ -139,7 +154,7 @@ export function Hero() {
         <div className="lg:max-w-[60%]">
 
         <div className="mt-8 grid gap-10 md:mt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-end lg:grid-cols-1 lg:gap-8">
-          <p className="intro-rise t-lead max-w-[46ch] text-[var(--ink-2)]" style={{ "--d": "0.3s" } as React.CSSProperties}>
+          <p className="intro-slide t-lead max-w-[46ch] text-[var(--ink-2)]">
             We connect the tools you already use and automate the copying, chasing and <span className="whitespace-nowrap">re-typing</span> between them. Every engagement starts
             with a fixed-price, two-week Workflow Assessment, and we use AI only where the numbers work.
           </p>
@@ -166,7 +181,7 @@ export function Hero() {
                 Recent work
               </span>
               <Link href="/work" className="link-u text-[var(--ink-2)] hover:text-[var(--ink)]">
-                All work →
+                See all projects →
               </Link>
             </div>
             <ul className="grid gap-3 md:grid-cols-3" aria-labelledby="recent-work">

@@ -71,7 +71,7 @@ export function Industries() {
                   </span>
                   <span className="mt-3 block max-w-[46ch] text-[var(--ink-2)]">{ind.short}</span>
                   <span className="mt-4 inline-block text-[14px] text-[var(--ink)]">
-                    <span className="link-u">See how we help</span> →
+                    <span className="link-u">{ind.linkText}</span> →
                   </span>
                 </Link>
               </li>

@@ -142,9 +142,9 @@
 @keyframes idm-pulse { 50% { transform: scale(0.6); opacity: 0.6; } }
 .idm-step[data-state="done"] .idm-node { border: 1.5px solid var(--accent-text); background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e1104' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 62% no-repeat; }
 .idm-step b { font-size: 15px; font-weight: 500; color: var(--ink-3); transition: color 0.3s; }
-.idm-step em { font-style: normal; font-size: 13px; color: var(--ink-3); opacity: 0.7; transition: opacity 0.3s; }
+.idm-step em { font-style: normal; font-size: 13px; color: var(--ink-3); transition: color 0.3s; }
 .idm-step[data-state="now"] b, .idm-step[data-state="done"] b { color: var(--ink); }
-.idm-step[data-state="now"] em, .idm-step[data-state="done"] em { opacity: 1; color: var(--ink-2); }
+.idm-step[data-state="now"] em, .idm-step[data-state="done"] em { color: var(--ink-2); }
 @media (max-width: 767px) { .idm-rail { max-width: 340px; } }
 
 @media (prefers-reduced-motion: reduce) {

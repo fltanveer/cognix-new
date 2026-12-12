@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site, services, team, tiers, type Service } from "@/content/site";
+import { site, services, team, tiers, type CaseStudy, type Service } from "@/content/site";
 
 /**
  * One place for per-page metadata and structured data.
@@ -197,6 +197,28 @@ export function industryServiceLd(ind: { slug: string; name: string; metaDescrip
     provider: { "@id": ids.local },
     audience: { "@type": "BusinessAudience", name: ind.name },
     areaServed: site.serviceAreas.map((name) => ({ "@type": "City", name })),
+  };
+}
+
+/** Project page: a piece of work we made, its industry and its results as stated on the page. */
+export function caseLd(c: CaseStudy) {
+  const url = `${site.url}/work/${c.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "@id": `${url}#work`,
+    name: c.title,
+    headline: c.headline,
+    description: c.metaDescription,
+    url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    ...(c.cover ? { image: abs(c.cover) } : {}),
+    about: { "@type": "Thing", name: c.industry },
+    genre: c.service,
+    ...(c.results.length ? { abstract: c.results.map((r) => `${r.value} ${r.label}`).join(". ") } : {}),
+    inLanguage: "en-US",
+    creator: { "@id": ids.org },
+    isPartOf: { "@id": ids.website },
   };
 }
 

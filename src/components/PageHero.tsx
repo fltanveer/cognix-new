@@ -53,7 +53,7 @@ export function PageHero({
             className={`t-d1 ${wide ? "max-w-[22ch]" : "max-w-[16ch]"}`}
           />
           {lead && (
-            <Reveal variant="rise" intro delay={0.3} className="mt-8 max-w-[58ch]">
+            <Reveal variant="rise" intro paint className="mt-8 max-w-[58ch]">
               <p className="t-lead text-[var(--ink-2)]">{lead}</p>
             </Reveal>
           )}

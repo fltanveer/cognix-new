@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "AI Automation, Custom Software & UX Services",
   description:
-    "Three services, one goal: less manual work. AI & workflow automation, custom software, and product & UX design, plus SEO & growth as an add-on for healthcare practices.",
+    "AI workflow automation, custom software, and product and UX design for growing companies, plus SEO for healthcare practices.",
   path: "/services",
 });
 

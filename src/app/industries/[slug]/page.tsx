@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { industries, getCase, getService } from "@/content/site";
-import { getPosts } from "@/content/insights";
+import { getPostLinks } from "@/content/post-cards";
+import { DetailSections } from "@/components/DetailSections";
 import { Faq } from "@/components/Faq";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/motion/Reveal";
@@ -29,7 +30,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
   if (!ind) notFound();
   const proof = ind.proofSlugs.map(getCase).filter(Boolean);
   const svc = ind.serviceSlugs.map(getService).filter(Boolean);
-  const reading = (await getPosts()).filter((p) => ind.serviceSlugs.includes(relatedService(p.category).slug)).slice(0, 3);
+  const reading = (await getPostLinks()).filter((p) => ind.serviceSlugs.includes(relatedService(p.category).slug)).slice(0, 3);
 
   return (
     <>
@@ -64,6 +65,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           </div>
         </div>
       </section>
+      <DetailSections id="detail-title" title="How we help, in detail." items={ind.details} />
       <Faq items={ind.faqs} title={`${ind.name}: questions`} />
       <section className="tone-light -mt-px pb-14" aria-label="Related pages">
         <div className="container-x grid gap-10">

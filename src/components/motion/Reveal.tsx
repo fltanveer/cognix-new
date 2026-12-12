@@ -19,12 +19,14 @@ type Props = {
    * ScrollTrigger, so hero copy counts toward LCP as early as possible. rise → fade-up, everything else → fade.
    */
   intro?: boolean;
+  /** With `intro`: slide without fading, so the content is visible in the first frame (lead copy, cover images). */
+  paint?: boolean;
 } & Record<string, unknown>;
 
 const from: Record<Variant, gsap.TweenVars> = {
   rise: { y: 36, autoAlpha: 0 },
   fade: { autoAlpha: 0 },
-  clip: { clipPath: "inset(18% 8% 18% 8% round 22px)", scale: 1.08, autoAlpha: 0.4 },
+  clip: { clipPath: "inset(18% 8% 18% 8% round 22px)", scale: 1.08 },
   "clip-x": { clipPath: "inset(0% 100% 0% 0%)" },
   scale: { scale: 0.92, autoAlpha: 0 },
   "slide-left": { x: 60, autoAlpha: 0 },
@@ -32,14 +34,14 @@ const from: Record<Variant, gsap.TweenVars> = {
 const to: Record<Variant, gsap.TweenVars> = {
   rise: { y: 0, autoAlpha: 1 },
   fade: { autoAlpha: 1 },
-  clip: { clipPath: "inset(0% 0% 0% 0% round 22px)", scale: 1, autoAlpha: 1 },
+  clip: { clipPath: "inset(0% 0% 0% 0% round 22px)", scale: 1 },
   "clip-x": { clipPath: "inset(0% 0% 0% 0%)" },
   scale: { scale: 1, autoAlpha: 1 },
   "slide-left": { x: 0, autoAlpha: 1 },
 };
 
 /** Scroll-triggered entrance with several distinct variants so sections don't all fade up the same way. */
-export function Reveal({ as: Tag = "div", children, className, variant = "rise", stagger, delay = 0, start = "top 86%", intro, ...rest }: Props) {
+export function Reveal({ as: Tag = "div", children, className, variant = "rise", stagger, delay = 0, start = "top 86%", intro, paint, ...rest }: Props) {
   const ref = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -67,7 +69,7 @@ export function Reveal({ as: Tag = "div", children, className, variant = "rise",
   );
 
   if (intro) {
-    const cls = [className, variant === "rise" ? "intro-rise" : "intro-fade"].filter(Boolean).join(" ");
+    const cls = [className, paint ? "intro-slide" : variant === "rise" ? "intro-rise" : "intro-fade"].filter(Boolean).join(" ");
     return (
       <Tag ref={ref} className={cls} style={{ "--d": `${delay}s` } as React.CSSProperties} {...rest}>
         {children}

@@ -14,6 +14,9 @@ const caseMap: Record<string, string> = {
 const nextConfig: NextConfig = {
   // Lets a production build run beside `next dev` without overwriting its .next folder.
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  // Next streams metadata for dynamic pages (/contact reads the query string) after <head>, where Lighthouse and simple
+  // crawlers don't look. Treating every client as "HTML-limited" keeps title, description and canonical in <head>.
+  htmlLimitedBots: /.*/,
   async redirects() {
     return [
       { source: "/about-us", destination: "/about", permanent: true },

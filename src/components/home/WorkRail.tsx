@@ -44,7 +44,7 @@ export function WorkRail() {
               <div ref={bar} className="h-px origin-left bg-[var(--ink)]" />
             </div>
             <Link href="/work" className="btn btn-ghost btn-sm">
-              All work
+              See all projects
             </Link>
           </div>
         </div>
@@ -58,7 +58,7 @@ export function WorkRail() {
           <div data-card="" className="hidden lg:flex lg:w-[26vw] lg:shrink-0 lg:flex-col lg:justify-center">
             <p className="text-[var(--ink-2)]">Also: social visibility for a dermatology clinic, positioning for an agile consultancy, and product design samples.</p>
             <Link href="/work" className="link-u mt-4 self-start text-[var(--ink)]">
-              Browse all work →
+              Browse all projects →
             </Link>
           </div>
         </div>

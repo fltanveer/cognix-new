@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s | Cognixlab",
   },
   description:
-    "Cognixlab connects disconnected tools and automates manual work for growing companies in Boston and New York, starting with a fixed-price workflow assessment.",
+    "AI workflow automation and custom software for growing companies in Boston and New York. Start with a fixed-price, two-week workflow assessment.",
   applicationName: site.name,
   publisher: site.legalName,
   openGraph: { type: "website", siteName: site.name, locale: "en_US" },
@@ -43,7 +43,7 @@ const bootScript = `document.documentElement.classList.add('js');setTimeout(func
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${onest.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en-US" className={`${onest.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <JsonLd data={siteGraph()} />

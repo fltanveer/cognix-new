@@ -165,7 +165,7 @@ export function ContactBubble() {
             <p id={titleId}>
               <span className="sr-only">Talk to Cognixlab</span>
               {/* eslint-disable-next-line @next/next/no-img-element -- same white wordmark as the header */}
-              <img src="/brand/cognixlab-logo.webp" alt="" width={1000} height={202} className="cb-logo" />
+              <img src="/brand/cognixlab-logo-sm.webp" alt="" width={360} height={73} className="cb-logo" />
             </p>
             <p className="cb-role mt-2">Call, WhatsApp or send us a note</p>
           </div>

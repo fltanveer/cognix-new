@@ -12,7 +12,7 @@ import { ScanToModel } from "@/components/work/ScanToModel";
 import { CaseVisual } from "@/components/work/CaseVisual";
 import { CollectionGallery } from "@/components/work/CollectionGallery";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbLd, caseLd, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return cases.map((c) => ({ slug: c.slug }));
@@ -63,6 +63,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
     return (
       <article>
       <JsonLd data={breadcrumbLd([{ label: "Home", href: "/" }, { label: "Work", href: "/work" }, { label: c.title, href: `/work/${c.slug}` }])} />
+      <JsonLd data={caseLd(c)} />
         <header className="relative pb-12 pt-36 md:pt-44">
           <div className="container-x">
             <Reveal as="nav" variant="fade" intro aria-label="Breadcrumb" className="mb-8 text-[14px] text-[var(--ink-3)]">
@@ -78,7 +79,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
             <Reveal variant="rise" intro delay={0.3}>
               <p className="t-lead mt-6 max-w-[60ch] text-[var(--ink-2)]">{c.headline}. {c.challenge}</p>
             </Reveal>
-            <Reveal as="dl" variant="rise" stagger={0.06} delay={0.4} className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-[var(--line)] pt-6 md:grid-cols-4">
+            <Reveal as="dl" variant="rise" intro delay={0.3} className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-[var(--line)] pt-6 md:grid-cols-4">
               {facts.map((g) => (
                 <div key={g.k}>
                   <dt className="text-[13px] text-[var(--ink-3)]">{g.k}</dt>
@@ -122,6 +123,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
   return (
     <article>
       <JsonLd data={breadcrumbLd([{ label: "Home", href: "/" }, { label: "Work", href: "/work" }, { label: c.title, href: `/work/${c.slug}` }])} />
+      <JsonLd data={caseLd(c)} />
       <header className="relative pb-14 pt-36 md:pt-44">
         <div className="container-x">
           <Reveal as="nav" variant="fade" intro aria-label="Breadcrumb" className="mb-8 text-[14px] text-[var(--ink-3)]">
@@ -133,7 +135,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
             <p className="mb-5 inline-block rounded-full border border-[var(--line-strong)] px-3 py-1 text-[13px] text-[var(--ink-2)]">Product design sample, no client results claimed</p>
           )}
           <SplitHeading as="h1" trigger="load" delay={0.1} text={c.headline} className="t-d1 max-w-[20ch]" />
-          <Reveal as="dl" variant="rise" stagger={0.06} delay={0.4} className="mt-12 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-[var(--line)] pt-6 md:grid-cols-5">
+          <Reveal as="dl" variant="rise" intro delay={0.3} className="mt-12 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-[var(--line)] pt-6 md:grid-cols-5">
             {glance.map((g) => (
               <div key={g.k}>
                 <dt className="text-[13px] text-[var(--ink-3)]">{g.k}</dt>
@@ -146,15 +148,15 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
 
       <div className="container-x">
         {c.visual ? (
-          <Reveal variant="clip" className="media-frame aspect-[4/3] [@media(min-width:800px)]:aspect-[2/1]">
+          <Reveal intro paint className="media-frame aspect-[4/3] [@media(min-width:800px)]:aspect-[2/1]">
             <CaseVisual visual={c.visual} variant="hero" alt={c.coverAlt} />
           </Reveal>
         ) : c.cover ? (
-          <Reveal variant="clip">
+          <Reveal intro paint>
             <ParallaxImage src={c.cover} alt={c.coverAlt} className="aspect-[16/8]" priority amount={14} />
           </Reveal>
         ) : (
-          <Reveal variant="clip" className="card aspect-[16/8] p-8 md:p-14">
+          <Reveal intro paint className="card aspect-[16/8] p-8 md:p-14">
             <ScanToModel className="flex h-full flex-col" />
           </Reveal>
         )}

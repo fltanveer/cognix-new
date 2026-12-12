@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { services, industries, getService, getCase } from "@/content/site";
-import { getPosts } from "@/content/insights";
+import { getPostLinks } from "@/content/post-cards";
+import { DetailSections } from "@/components/DetailSections";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitHeading } from "@/components/motion/SplitHeading";
@@ -30,7 +31,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const proof = getCase(s.proofSlug)!;
   const others = services.filter((o) => o.slug !== s.slug);
   const forIndustries = industries.filter((i) => i.serviceSlugs.includes(s.slug));
-  const reading = (await getPosts()).filter((p) => relatedService(p.category).slug === s.slug).slice(0, 3);
+  const reading = (await getPostLinks()).filter((p) => relatedService(p.category).slug === s.slug).slice(0, 3);
 
   return (
     <>
@@ -96,6 +97,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </Reveal>
         </div>
       </section>
+
+      <DetailSections id="detail-title" title="The details, before you call." items={s.details} />
 
       <Faq items={s.faqs} title={`${s.name}: questions`} />
 

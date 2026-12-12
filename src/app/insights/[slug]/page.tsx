@@ -34,6 +34,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 /** Cut at a word boundary so search snippets don't end mid-word. */
 const clip = (t: string, n: number) => (t.length <= n ? t : `${t.slice(0, t.lastIndexOf(" ", n - 1))}…`);
 
+/** The same cover at smaller widths, from Sanity's image service (the URL carries `w=1800`). */
+const coverSet = (url: string) => (/[?&]w=1800\b/.test(url) ? [480, 800, 1200, 1800].map((w) => `${url.replace("w=1800", `w=${w}`)} ${w}w`).join(", ") : undefined);
+
 const fmt = (d: string) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -87,9 +90,10 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         </div>
       </header>
       <div className="container-x max-w-[1180px]">
-        <Reveal variant="clip" className="media-frame aspect-[16/8]">
+        <Reveal intro paint className="media-frame aspect-[16/8]">
+          {/* The article's largest element: right-sized per screen, fetched first, visible without JavaScript. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={p.cover} alt={p.coverAlt} />
+          <img src={p.cover} srcSet={coverSet(p.cover)} sizes="(min-width: 1180px) 1120px, calc(100vw - 32px)" alt={p.coverAlt} fetchPriority="high" />
         </Reveal>
       </div>
 

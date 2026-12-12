@@ -9,7 +9,7 @@ export const site = {
    */
   description:
     "Cognixlab is an AI workflow automation and custom software company in Burlington, MA, serving growing companies in Boston and New York. We connect disconnected tools and automate manual work, starting with a fixed-price workflow assessment.",
-  /** Bump when page copy changes. Feeds the sitemap's lastmod for pages that are not dated on their own. */
+  /** When the main copy last changed site-wide. The sitemap falls back to this for pages not listed in `pageUpdated`. */
   contentUpdated: "2026-11-29",
   url: "https://cognixlab.co",
   email: "contact@cognixlab.co",
@@ -41,6 +41,33 @@ export const site = {
     "Cognixlab helps growing companies in Boston and New York remove manual work and connect disconnected tools, starting with a fixed-price workflow assessment and moving to a focused AI or software pilot only when the numbers justify it.",
 };
 
+const REVISED = "2026-12-13";
+/**
+ * The day each page's own copy last changed, for the sitemap's lastmod. Update a page's entry when you edit its words,
+ * not for design or code changes: Google ignores lastmod once it stops matching real edits.
+ */
+export const pageUpdated: Record<string, string> = {
+  "/": REVISED,
+  "/services/ai-automation": REVISED,
+  "/services/custom-software": REVISED,
+  "/services/product-ux": REVISED,
+  "/services/seo-growth": REVISED,
+  "/industries/insurance-inspections": REVISED,
+  "/industries/architecture-construction": REVISED,
+  "/industries/healthcare-practices": REVISED,
+  "/work/drive": "2026-11-10",
+  "/work/revexia": "2026-11-10",
+  "/work/flowcite": "2026-11-10",
+  "/work/dome": "2026-11-10",
+  "/work/tms": "2026-11-10",
+  "/work/ldma": "2026-11-10",
+  "/work/studylity": "2026-11-10",
+  "/work/phc-aesthetic": "2026-11-14",
+  "/work/jvs-management": "2026-11-14",
+  "/work/landing-pages": "2026-11-14",
+  "/work/live-sites": "2026-11-14",
+};
+
 export const nav = [
   { label: "Services", href: "/services" },
   { label: "Work", href: "/work" },
@@ -50,6 +77,9 @@ export const nav = [
   { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
 ];
+
+/** One block of long-form copy on a service or industry page. Facts only: every number here also appears in a case study, tier or FAQ. */
+export type Detail = { title: string; body: string[]; link?: { label: string; href: string } };
 
 export type Service = {
   slug: string;
@@ -65,6 +95,7 @@ export type Service = {
   proofLine: string;
   priceSignal: string;
   cta: string;
+  details: Detail[];
   faqs: { q: string; a: string }[];
   metaTitle: string;
   metaDescription: string;
@@ -102,6 +133,45 @@ export const services: Service[] = [
     proofLine: "Auto Inspect: four-view vehicle inspection to an annotated PDF report in 1 min 47 s.",
     priceSignal: "Workflow Assessment $4,500 fixed · Pilots from $12,000",
     cta: "Scope your assessment",
+    details: [
+      {
+        title: "What AI workflow automation covers",
+        body: [
+          "Most manual work sits between tools, not inside them. Someone copies a lead from an email into the CRM, re-types an order into accounting, or chases an approval that stalled in an inbox. Automation takes over those steps, so data moves once and people handle the exceptions.",
+          "We use plain rules for the predictable steps and AI for the ones that need judgment, such as reading an email, a document or a photo. Your people still make the decisions.",
+        ],
+      },
+      {
+        title: "How we choose what to automate first",
+        body: [
+          "We start with one workflow, not the whole company. During the Workflow Assessment we interview the people who do the work, map every step and put a cost on the manual ones. We also review the data behind the process: what is clean, what is missing and what is risky.",
+          "The result is a go or no-go recommendation with a scoped pilot and a budget. If the numbers don't support building anything, you find out after two weeks instead of six months.",
+        ],
+        link: { label: "Compare the engagement stages and prices", href: "/pricing" },
+      },
+      {
+        title: "What we connect and automate",
+        body: [
+          "The usual starting points are the CRM, accounting, shared inboxes, spreadsheets, document stores and internal databases. We connect them through their APIs, or through exports when there is no API.",
+          "Common first projects are data entry between systems, approvals and follow-ups, weekly reports, document intake and extraction, and field reports built from photos.",
+        ],
+      },
+      {
+        title: "An example in production: Auto Inspect",
+        body: [
+          "Vehicle inspections used to take 45 minutes each, with inconsistent photos and reports written by hand. We built a five-stage pipeline: guided photo capture, quality checks, damage detection, annotation and report generation.",
+          "A report now takes 1 minute 47 seconds. The system processes 2,400+ reports a month and saves 140+ hours a week across field adjusters and claims review.",
+        ],
+        link: { label: "Read the Auto Inspect case study", href: "/work/auto-inspect" },
+      },
+      {
+        title: "How your data is handled",
+        body: [
+          "We sign an NDA before discovery and ask only for the access the work needs. Personal data is masked before it reaches a model, and client data is never used for training. A pilot also includes access controls, a monitoring dashboard and a handover, so your team can see what the automation did and run it without us.",
+        ],
+        link: { label: "See how we handle client data", href: "/data-handling" },
+      },
+    ],
     faqs: [
       { q: "What if AI isn't the right fix?", a: "Then we say so in the assessment. A lot of manual work disappears with a better integration or a simple rule, and that is cheaper to build and run." },
       { q: "Where does our data go?", a: "It stays in infrastructure you control or approve. We sign an NDA before discovery, mask personal data before it reaches a model, and never use client data to train anything." },
@@ -140,6 +210,35 @@ export const services: Service[] = [
     proofLine: "PKNail 2.0: site scans become native Revit models inside Revit 2026, with no hand tracing.",
     priceSignal: "Fixed milestones, priced after a two-week scoping phase",
     cta: "Request a proposal",
+    details: [
+      {
+        title: "When custom software is worth it",
+        body: [
+          "If a product on the market covers the job, buy it. Custom software earns its cost when a core process runs on exports, macros and workarounds, when two systems you depend on don't talk to each other, or when your product needs AI built in from the start.",
+        ],
+      },
+      {
+        title: "What we build",
+        body: [
+          "We build web, mobile and desktop applications, and the integrations that connect them to the systems you already run. Where it earns its place we add AI: computer vision for photos and scans, document extraction, or retrieval over your own files.",
+        ],
+      },
+      {
+        title: "What happens in the first two weeks",
+        body: [
+          "Scoping produces four things: a technical scope, an architecture diagram, a clickable prototype and a plan with fixed milestones. You can try the idea and see the cost of each stage before any production code is written.",
+          "After that we build in two-week increments and show working software at the end of each one, so a wrong turn costs days rather than months.",
+        ],
+      },
+      {
+        title: "An example in production: PKNail 2.0",
+        body: [
+          "Turning a laser scan into a usable Revit model took 16 to 18 hours of redrawing per floor. We built an engine that extracts walls, openings and plan geometry from the scan, and a Revit 2026 add-in that writes them as native elements.",
+          "The same floor now takes 45 minutes, which cuts manual drafting time per survey by 85%.",
+        ],
+        link: { label: "Read the PKNail 2.0 case study", href: "/work/pknail" },
+      },
+    ],
     faqs: [
       { q: "Do we own the code?", a: "Yes. You own the code and the infrastructure accounts. We work in your repositories from day one." },
       { q: "Can you take over an existing product?", a: "Yes. We start with a short technical review so you know what you're inheriting before we commit to a plan." },
@@ -176,6 +275,34 @@ export const services: Service[] = [
     proofLine: "Auto Inspect: guided photo capture that non-technical agents complete without training.",
     priceSignal: "Scoped per product after a free UX review call",
     cta: "Book a UX review",
+    details: [
+      {
+        title: "What we look for in a UX review",
+        body: [
+          "We walk through your key flows the way a new user would and compare that with your analytics. The aim is to find the step where people drop off, the features nobody finds, and the screens that generate support tickets. You get a prioritized list, so the team can fix the costly issues first.",
+        ],
+      },
+      {
+        title: "From evidence to a tested design",
+        body: [
+          "User interviews and behavior data tell us why a step fails. We redesign that flow as a Figma prototype and test it before your developers build anything. The approved screens become a design system, so new features stay consistent after we leave.",
+        ],
+      },
+      {
+        title: "An example: guided capture in Auto Inspect",
+        body: [
+          "Inspection photos kept failing on angle, lighting and missing views. We designed a capture flow that tells the person which angle to shoot and rejects an unusable photo on the spot. Non-technical field agents now complete inspections without training.",
+        ],
+        link: { label: "Read the Auto Inspect case study", href: "/work/auto-inspect" },
+      },
+      {
+        title: "What we have designed",
+        body: [
+          "Our design work covers SaaS workspaces, mobile apps, landing pages and live websites. Each project page says what we did and whether the product is live, and design samples are labeled as samples.",
+        ],
+        link: { label: "See our product design projects", href: "/work" },
+      },
+    ],
     faqs: [
       { q: "Do you only design, or build too?", a: "Both. Our designers and engineers work in the same team, so what we design is what ships." },
       { q: "What does a UX review include?", a: "A review of your key flows with prioritized issues and an analytics read-out, delivered in the first week. From there we can run user interviews, redesign the flows and test them as a Figma prototype." },
@@ -213,6 +340,35 @@ export const services: Service[] = [
     proofLine: "Dr. Kibria: 150%+ organic traffic and page one for 10+ high-intent keywords in four months.",
     priceSignal: "Visibility check free · Monthly programs scoped per market",
     cta: "Get a visibility check",
+    details: [
+      {
+        title: "What a healthcare SEO program includes",
+        body: [
+          "We start with a technical audit and a map of what patients search for, from symptoms and treatments to a doctor's name. That map decides which service pages to rewrite, which to add and which technical problems to fix first.",
+          "Medical content has to be accurate as well as findable, so we write pages for clarity and for medical accuracy.",
+        ],
+      },
+      {
+        title: "Why Maps matters for a local practice",
+        body: [
+          "Many patients choose from the map results without opening a website. We complete and optimize the Google Business Profile, keep the practice name, address and phone number consistent across the web, and connect the profile to the right service pages.",
+        ],
+      },
+      {
+        title: "How AI answers fit in",
+        body: [
+          "Google's AI Overview and assistants such as ChatGPT draw on clear pages, visible credentials and consistent practice details. We build those foundations and track AI Overview mentions next to rankings. Nobody can guarantee a mention, and we don't claim to.",
+        ],
+      },
+      {
+        title: "An example: Dr. Kibria",
+        body: [
+          "A consultant surgeon with 38+ years of experience had a strong reputation offline but didn't rank for the searches that bring patients. We fixed technical issues, restructured the service pages around patient intent, optimized Maps and earned medical backlinks.",
+          "In four months organic traffic grew 150%+, 10+ high-intent keywords reached page one, and the practice received 45+ extra appointment requests a month.",
+        ],
+        link: { label: "Read the Dr. Kibria case study", href: "/work/dr-kibria-seo" },
+      },
+    ],
     faqs: [
       { q: "Is SEO still worth it with AI search?", a: "Yes. AI answer engines draw on the same signals: clear pages, real expertise and consistent business data. We optimize for both." },
       { q: "Who is this service for?", a: "Clinics, surgeons and specialist practices that need patients to find and trust them. SEO is an add-on to our automation and software work, focused on healthcare, where we have measured results." },
@@ -238,7 +394,10 @@ export type Industry = {
   proofSlugs: string[];
   /** Services this industry usually buys, by slug: linked from the page. */
   serviceSlugs: string[];
+  details: Detail[];
   faqs: { q: string; a: string }[];
+  /** Text of the link to this page from the home page: names the destination, unlike "See how we help". */
+  linkText: string;
   /** Search phrase for this industry: leads the page H1 as its kicker line, above the industry name. */
   h1: string;
   metaTitle: string;
@@ -258,12 +417,43 @@ export const industries: Industry[] = [
     ],
     proofSlugs: ["auto-inspect"],
     serviceSlugs: ["ai-automation", "custom-software"],
+    details: [
+      {
+        title: "How an automated inspection works",
+        body: [
+          "The person at the vehicle opens the capture flow on a phone and is guided through four photos. Each photo is checked for angle, light and sharpness while they are still standing there, so nobody has to go back for a missing view.",
+          "AI then detects and classifies the damage, marks it on the images and builds a time-stamped PDF report. A reviewer works from finished evidence instead of a folder of loose photos.",
+        ],
+      },
+      {
+        title: "What changed at Auto Inspect",
+        body: [
+          "Report time fell from 45 minutes to 1 minute 47 seconds. The platform now handles 2,400+ reports a month and saves 140+ hours a week across field adjusters and claims review.",
+        ],
+        link: { label: "Read the Auto Inspect case study", href: "/work/auto-inspect" },
+      },
+      {
+        title: "Beyond vehicle inspections",
+        body: [
+          "The same approach fits other evidence-heavy steps: document intake, data entry between claims and policy systems, follow-ups for missing information, and recurring reports. We look at which of these costs you most before recommending one.",
+        ],
+        link: { label: "How our AI workflow automation service works", href: "/services/ai-automation" },
+      },
+      {
+        title: "Where to start",
+        body: [
+          "A Workflow Assessment takes about two weeks at a fixed $4,500. It maps your inspection-to-claim process, prices each manual step and includes a working proof of concept on your own data. A pilot that automates one workflow starts from $12,000 and takes four to six weeks.",
+        ],
+        link: { label: "Compare the engagement stages and prices", href: "/pricing" },
+      },
+    ],
     faqs: [
       { q: "What does Auto Inspect do?", a: "It guides a field agent or policyholder through four phone photos of a vehicle, checks the photos for quality, detects and annotates damage with AI, and issues a time-stamped PDF report in about 1 minute 47 seconds, down from 45 minutes of manual drafting. It handles 2,400+ reports a month." },
       { q: "Can non-technical field agents use it?", a: "Yes. The capture flow tells people which angle to shoot and rejects unusable photos on the spot, so agents complete inspections without training." },
       { q: "How do you deal with edited or reused photos?", a: "Every report is time-stamped and the photo metadata is validated, which makes the evidence tamper-evident and cuts disputes over what the vehicle looked like." },
       { q: "Can you automate our claims workflow, not just inspections?", a: "Usually. We start with a Workflow Assessment that maps the inspection-to-claim process, prices each manual step and tells you which ones are worth automating first." },
     ],
+    linkText: "Automation for insurance inspections",
     h1: "AI vehicle inspection and claims automation for insurers",
     metaTitle: "AI Inspection & Claims Automation for Insurers | Cognixlab",
     metaDescription: "Guided photo capture, AI damage detection and automated inspection reports for insurers and inspection teams. Built and live: Auto Inspect, 1:47 per report.",
@@ -280,12 +470,43 @@ export const industries: Industry[] = [
     ],
     proofSlugs: ["pknail"],
     serviceSlugs: ["custom-software", "ai-automation"],
+    details: [
+      {
+        title: "How scan-to-BIM automation works",
+        body: [
+          "A laser scanner records a building as millions of points. Traditionally a modeler opens that point cloud in Revit and redraws each wall over it. Our engine reads the cloud, extracts the walls, openings and plan geometry, and writes them into Revit as native elements.",
+          "Because it runs as an add-in inside Revit 2026, modelers stay in the tool they already use and can edit the result like any other model.",
+        ],
+      },
+      {
+        title: "What changed with PKNail 2.0",
+        body: [
+          "Scan-to-model time per floor fell from 18 hours to 45 minutes, and manual drafting time per site survey dropped by 85%. Extraction was tuned against ground-truth scans to 99%+ geometric accuracy.",
+        ],
+        link: { label: "Read the PKNail 2.0 case study", href: "/work/pknail" },
+      },
+      {
+        title: "Connecting the site and the office",
+        body: [
+          "Modeling is only one gap. Survey files, drawings, field notes and project data often live in separate tools, and someone re-enters them by hand. We build the integrations that move that information through each tool's API, and custom software where no product fits.",
+        ],
+        link: { label: "How our custom software service works", href: "/services/custom-software" },
+      },
+      {
+        title: "Where to start",
+        body: [
+          "Bring one process that costs your team hours every week. If it needs a build, a two-week scoping phase produces the architecture, a clickable prototype and fixed milestones, so you know the cost of each stage before it starts.",
+        ],
+        link: { label: "Compare the engagement stages and prices", href: "/pricing" },
+      },
+    ],
     faqs: [
       { q: "What is scan-to-BIM automation?", a: "Software that reads a laser scan of a building, extracts walls, openings and plan geometry, and writes the model for you instead of a modeler tracing the point cloud by hand. PKNail 2.0 cuts that from about 18 hours per floor to 45 minutes." },
       { q: "Does it work inside Revit?", a: "Yes. PKNail 2.0 runs as a Revit 2026 add-in and creates native Revit elements, not imported reference geometry, so the model is ready to design on." },
       { q: "How accurate is the generated model?", a: "We tuned the extraction against ground-truth scans to 99%+ geometric accuracy. Modelers still review the result, but they review instead of redraw." },
       { q: "Can you connect our field and office tools as well?", a: "Yes. Custom integrations between survey, design and project tools are standard custom software work for us, built through each tool's API." },
     ],
+    linkText: "Automation for architecture and construction firms",
     h1: "Scan-to-BIM automation and workflow software for AEC firms",
     metaTitle: "Scan-to-BIM & Custom Software for AEC Firms | Cognixlab",
     metaDescription: "Software that turns site scans into native Revit models and connects field and office tools for architecture, engineering and construction firms.",
@@ -302,12 +523,42 @@ export const industries: Industry[] = [
     ],
     proofSlugs: ["dr-kibria-seo", "phc-aesthetic"],
     serviceSlugs: ["seo-growth"],
+    details: [
+      {
+        title: "How patients find a practice",
+        body: [
+          "A patient usually starts with a symptom, a treatment or a specialist near them. They compare a few names on Google and Maps, look for credentials, and only then call. If your pages don't answer that search, the decision is made before you hear from them.",
+        ],
+      },
+      {
+        title: "What we do about it",
+        body: [
+          "We audit the website, map the searches that matter for your specialty and restructure service pages around them. We then improve the Google Business Profile, make qualifications easy to see and publish content written for patients, with medical accuracy in mind.",
+        ],
+        link: { label: "How our healthcare SEO service works", href: "/services/seo-growth" },
+      },
+      {
+        title: "What changed for Dr. Kibria",
+        body: [
+          "In four months, a consultant general, vascular and laparoscopic surgeon gained 150%+ organic traffic, page-one positions for 10+ high-intent keywords and 45+ extra appointment requests a month.",
+        ],
+        link: { label: "Read the Dr. Kibria case study", href: "/work/dr-kibria-seo" },
+      },
+      {
+        title: "When patients search on social media",
+        body: [
+          "Some patients look for treatments on Facebook rather than Google. For PHC Aesthetic & Derma Care we used treatment-led, location-focused posts, doctor-led videos and live sessions, and the clinic now appears in Facebook searches for specific treatments in its area.",
+        ],
+        link: { label: "Read the PHC Aesthetic project", href: "/work/phc-aesthetic" },
+      },
+    ],
     faqs: [
       { q: "What results have you delivered for a practice?", a: "For Dr. Kibria, a consultant general, vascular and laparoscopic surgeon, four months of work produced 150%+ organic traffic growth, page one on Google for 10+ high-intent keywords and 45+ extra appointment requests each month." },
       { q: "Do you work on Google Maps?", a: "Yes. Google Business Profile optimization and local SEO are core to the work, because patients compare practices on Maps before they call." },
       { q: "What about social media search?", a: "Where patients search there, yes. For PHC Aesthetic & Derma Care we built treatment-led, location-focused Facebook content that now appears for searches such as PRP treatment in Banani." },
       { q: "Will our practice show up in AI answers like ChatGPT?", a: "AI answer engines draw on the same signals as search: clear service pages, visible credentials and consistent practice details across the web. We build those, then track AI Overview mentions alongside rankings." },
     ],
+    linkText: "SEO for healthcare practices",
     h1: "Patient acquisition SEO for healthcare practices",
     metaTitle: "Patient Acquisition SEO for Healthcare Practices | Cognixlab",
     metaDescription: "Google, Maps and AI-answer visibility for clinics and specialists. Proof: page one and 150%+ organic growth for a consultant surgeon in four months.",

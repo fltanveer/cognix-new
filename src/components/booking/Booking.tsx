@@ -124,7 +124,7 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
                         Open the calendar
                       </a>
                       <a className="btn btn-ghost btn-sm" href={`mailto:${site.email}?subject=Workflow%20Review`}>
-                        Email us instead
+                        Email {site.email}
                       </a>
                     </div>
                   </div>
@@ -143,7 +143,7 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
             <p className="border-t border-[var(--line)] px-5 py-4 text-[14px] text-[var(--ink-3)] md:px-7">
               Prefer email? <a className="link-u text-[var(--ink-2)]" href={`mailto:${site.email}`}>{site.email}</a> · Calendar won’t load?{" "}
               <a className="link-u text-[var(--ink-2)]" href={site.booking.url} target="_blank" rel="noopener">
-                Open it in a new tab
+                Open the booking calendar in a new tab
               </a>
             </p>
           </div>
