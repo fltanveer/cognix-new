@@ -28,6 +28,13 @@ const STEPS = [
   { name: "Damage detection", note: "3 findings, boxed" },
   { name: "Report", note: "6 pages, signed off" },
 ];
+/** Described once, on the viewfinder photos, for image search; the smaller repeats stay decorative. */
+const PHOTO_ALT = [
+  "Auto Inspect guided capture, photo 1 of 4: front corner of a grey SUV in a parking garage",
+  "Auto Inspect guided capture, photo 2 of 4: side view of the SUV",
+  "Auto Inspect guided capture, photo 3 of 4: rear corner of the SUV",
+  "Auto Inspect guided capture, photo 4 of 4: opposite side of the SUV",
+];
 const img = (v: number) => `/img/inspect/view-${v}.webp`;
 
 export function InspectDemo() {
@@ -191,7 +198,7 @@ export function InspectDemo() {
               </div>
               <div className="idm-vf">
                 {[1, 2, 3, 4].map((v) => (
-                  <Image key={v} src={img(v)} alt="" fill sizes="280px" className="idm-vf-img" data-i={v} />
+                  <Image key={v} src={img(v)} alt={PHOTO_ALT[v - 1]} fill sizes="280px" className="idm-vf-img" data-i={v} />
                 ))}
                 <span className="idm-brackets" />
                 <span className="idm-thirds" />

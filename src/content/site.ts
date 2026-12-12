@@ -48,6 +48,12 @@ const REVISED = "2026-12-13";
  */
 export const pageUpdated: Record<string, string> = {
   "/": REVISED,
+  "/contact": "2026-11-25",
+  // Same date as the "Last updated" line printed on each legal page.
+  "/privacy": "2026-10-31",
+  "/terms": "2026-10-31",
+  "/data-handling": "2026-10-31",
+  "/accessibility": "2026-10-31",
   "/services/ai-automation": REVISED,
   "/services/custom-software": REVISED,
   "/services/product-ux": REVISED,

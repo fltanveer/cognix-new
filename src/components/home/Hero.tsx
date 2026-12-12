@@ -135,15 +135,15 @@ export function Hero() {
           delay={0.12}
           stagger={0.05}
           text="Your team is doing work your software should be doing."
-          kickerText="AI workflow automation for Boston & New York"
+          kickerText="AI workflow automation for growing companies in Boston & New York"
           kicker={
             <span className="hero-kicker intro-rise mb-6 flex" style={{ "--d": "0s" } as React.CSSProperties}>
               <span className="hero-badge">
-                <span className="hero-badge-tag">AI workflow automation</span>
+                <span className="hero-badge-tag">AI workflow automation</span>{" "}
+                <span className="hero-badge-who">for growing companies in</span>{" "}
                 <span className="hero-badge-loc">
                   <MapPin aria-hidden="true" />
-                  <span className="hero-badge-long">Boston &amp; New York</span>
-                  <span className="hero-badge-short">Boston &amp; NYC</span>
+                  <span className="hero-badge-city">Boston &amp; New York</span>
                 </span>
               </span>
             </span>

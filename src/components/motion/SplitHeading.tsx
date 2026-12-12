@@ -68,6 +68,8 @@ export function SplitHeading({ as: Tag = "h2", text, className, trigger = "scrol
   return (
     <Tag ref={ref} className={cls} data-pending={cssIntro ? undefined : ""} id={id} aria-label={label}>
       {kicker ? <span aria-hidden="true">{kicker}</span> : null}
+      {/* Same separator as the aria-label: without it the raw text reads "…software and UXInsights" to crawlers. */}
+      {kicker ? <span aria-hidden="true" className="sr-only">{": "}</span> : null}
       {/* With a kicker, the words get their own block so text-wrap: balance still evens out their lines. */}
       <span aria-hidden="true" className={kicker ? "block" : undefined}>
         {words.map((w, i) => (

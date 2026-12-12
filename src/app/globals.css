@@ -490,21 +490,23 @@ footer a.social-btn::after { display: none; } /* already 44px; no extra hit area
 }
 .hero-badge-loc { display: inline-flex; align-items: center; gap: 6px; padding-left: 8px; white-space: nowrap; color: var(--ink); }
 .hero-badge-loc svg { width: 15px; height: 15px; color: var(--accent); flex: none; }
-.hero-badge-short { display: none; }
+/* Who it's for: phones have no room on the one-line badge, so it shows from tablets up. */
+.hero-badge-who { display: none; padding-left: 8px; white-space: nowrap; color: var(--ink-2); }
+@media (min-width: 768px) { .hero-badge-who { display: inline; } .hero-badge-who + .hero-badge-loc { padding-left: 2px; } }
 /* The badge now sits inside the H1 (see Hero.tsx): reset the heading's display type so it renders as before. */
 /* Inner-page H1 kicker: the search phrase, small and quiet above the slogan. */
 .page-kicker { display: block; margin-bottom: 1.25rem; font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 13px; font-weight: 400; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; text-wrap: balance; color: var(--ink-2); }
 .hero-kicker { font-weight: 400; letter-spacing: normal; line-height: 1.2; text-wrap: nowrap; width: max-content; max-width: calc(100vw - 2 * var(--gutter)); }
 /* Phones: the full badge must fit one line. Type scales with the viewport (≈60px of fixed padding/icon
    plus ≈22px of text per px of font, with ~8% headroom for wider iOS text rendering). Only screens too
-   narrow for an 11px badge (<350px) fall back to "MA, USA". */
+   narrow for an 11px badge (<350px) fall back to "Boston & NYC", set here so the H1 text names the cities once. */
 @media (max-width: 479px) {
   .hero-badge { font-size: clamp(11px, calc((100vw - 90px) / 24), 14.5px); padding-right: 11px; }
   .hero-badge-tag { padding: 6px 10px; }
   .hero-badge-loc { padding-left: 5px; gap: 4px; }
   .hero-badge-loc svg { width: 1.05em; height: 1.05em; }
 }
-@media (max-width: 349px) { .hero-badge-long { display: none; } .hero-badge-short { display: inline; } }
+@media (max-width: 349px) { .hero-badge-city { display: none; } .hero-badge-loc::after { content: "Boston & NYC"; } }
 .hero-phone { display: none; }
 @media (min-width: 1024px) {
   .hero-phone {
