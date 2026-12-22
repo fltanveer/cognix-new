@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
   htmlLimitedBots: /.*/,
   async redirects() {
     return [
+      // SEO & Growth (healthcare add-on) became the full SEO & Digital Marketing service.
+      { source: "/services/seo-growth", destination: "/services/seo-digital-marketing", permanent: true },
       { source: "/about-us", destination: "/about", permanent: true },
       { source: "/projects", destination: "/work", permanent: true },
       ...Object.entries(caseMap).flatMap(([from, to]) => [

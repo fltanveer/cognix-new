@@ -8,9 +8,9 @@ import { testimonials } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "AI Automation, Custom Software & UX Services",
+  title: "AI Automation, Software, UX & SEO Services",
   description:
-    "AI workflow automation, custom software, and product and UX design for growing companies, plus SEO for healthcare practices.",
+    "AI workflow automation, custom software, product and UX design, and SEO and digital marketing for growing companies in Boston and New York.",
   path: "/services",
 });
 
@@ -18,9 +18,9 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero art="services"
-        kicker="AI automation, custom software and UX services"
-        title="Three services. One goal: less manual work."
-        lead="Most clients start with automation and add the rest only when it helps. Each service has a fixed first step, a clear deliverable and a price signal before you talk to us. SEO & Growth is an add-on for healthcare practices."
+        kicker="AI automation, software, UX and SEO services"
+        title="Four services. Less manual work, more of the right customers."
+        lead="Most clients start with automation and add the rest only when it helps. Each service has a fixed first step, a clear deliverable and a price signal before you talk to us."
         crumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }]}
       />
       <section className="section tone-light">

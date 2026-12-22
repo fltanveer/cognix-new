@@ -56,7 +56,7 @@ const founders = team.filter((m) => /founder/i.test(m.role));
 /** Organization + WebSite + local business, emitted once in the root layout. */
 export function siteGraph() {
   const sameAs = [...Object.values(site.social), ...Object.values(site.directories)];
-  const knowsAbout = ["AI workflow automation", "Business process automation", "AI agents", "Custom software development", "System integration", "Product and UX design", "Local SEO"];
+  const knowsAbout = ["AI workflow automation", "Business process automation", "AI agents", "Custom software development", "System integration", "Product and UX design", "Search engine optimization", "Local SEO", "Digital marketing"];
   const address = {
     "@type": "PostalAddress",
     streetAddress: site.address.street,
@@ -227,7 +227,9 @@ export const categoryService: Record<string, string> = {
   "AI & Automation": "ai-automation",
   "Software & Engineering": "custom-software",
   "Product & UX": "product-ux",
-  "SEO & Growth": "seo-growth",
+  // Sanity posts still use the older category name.
+  "SEO & Growth": "seo-digital-marketing",
+  "SEO & Digital Marketing": "seo-digital-marketing",
 };
 
 export function relatedService(category: string) {

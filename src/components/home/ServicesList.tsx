@@ -69,7 +69,7 @@ export function ServicesList() {
         </li>
       ))}
       <li className="h-px bg-[var(--line-strong)]" aria-hidden="true" />
-      {/* Add-ons sit below the core three, smaller, so the list reads as one focused offer. */}
+      {/* Add-ons sit below the core services, smaller, so the list reads as one focused offer. */}
       {addonServices.map((s) => (
         <li key={s.slug} className="mt-6">
           <Link

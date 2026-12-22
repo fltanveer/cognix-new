@@ -57,7 +57,8 @@ export const pageUpdated: Record<string, string> = {
   "/services/ai-automation": REVISED,
   "/services/custom-software": REVISED,
   "/services/product-ux": REVISED,
-  "/services/seo-growth": REVISED,
+  "/services/seo-digital-marketing": "2026-12-22",
+  "/services": "2026-12-22",
   "/industries/insurance-inspections": REVISED,
   "/industries/architecture-construction": REVISED,
   "/industries/healthcare-practices": REVISED,
@@ -105,7 +106,7 @@ export type Service = {
   faqs: { q: string; a: string }[];
   metaTitle: string;
   metaDescription: string;
-  /** Offered alongside the core three, not as a main line (SEO & Growth, for healthcare practices). */
+  /** Offered alongside the core services, not as a main line. None at the moment. */
   addon?: { label: string };
 };
 
@@ -319,28 +320,30 @@ export const services: Service[] = [
     metaDescription: "UX reviews, research and product design that improve adoption of software people already pay for. Cognixlab, Burlington, MA.",
   },
   {
-    slug: "seo-growth",
-    name: "SEO & Growth",
-    h1: "SEO and AI search visibility for healthcare practices",
-    addon: { label: "Add-on for healthcare practices" },
-    short: "Make sure the right people find you, on Google, Maps and AI answer engines.",
-    problem: "You're good at what you do, but competitors with weaker work show up first when buyers search.",
+    slug: "seo-digital-marketing",
+    name: "SEO & Digital Marketing",
+    h1: "SEO and digital marketing for growing companies in Boston",
+    short: "Get found on Google, Maps, AI answers and social media, then turn that attention into enquiries.",
+    problem: "You're good at what you do, but competitors with weaker work show up first when buyers search, scroll or ask an AI.",
     pain: [
       "High-intent searches go to competitors",
       "Weak Google Maps presence in your area",
       "Not mentioned when buyers ask ChatGPT or Google's AI Overview",
+      "Social posts that get likes but no enquiries",
     ],
     deliverables: [
       "Technical SEO audit and fixes",
       "Search intent map and content plan",
       "Local SEO and Google Business Profile optimization",
       "Content written for buyers and AI answer engines",
+      "Social media content planned around what your buyers search for",
+      "Landing pages built to turn visits into enquiries",
       "Monthly reporting tied to leads, not rankings alone",
     ],
     timeline: [
-      { step: "Month 1", detail: "Audit, technical fixes and intent map" },
-      { step: "Month 2–4", detail: "Content, local SEO and authority building" },
-      { step: "Ongoing", detail: "Reporting and iteration" },
+      { step: "Month 1", detail: "Visibility audit, technical fixes and a search intent map" },
+      { step: "Month 2–4", detail: "Content, local SEO, social content and authority building" },
+      { step: "Ongoing", detail: "Monthly reporting tied to enquiries, and iteration" },
     ],
     proofSlug: "dr-kibria-seo",
     proofLine: "Dr. Kibria: 150%+ organic traffic and page one for 10+ high-intent keywords in four months.",
@@ -348,23 +351,33 @@ export const services: Service[] = [
     cta: "Get a visibility check",
     details: [
       {
-        title: "What a healthcare SEO program includes",
+        title: "What SEO and digital marketing covers",
         body: [
-          "We start with a technical audit and a map of what patients search for, from symptoms and treatments to a doctor's name. That map decides which service pages to rewrite, which to add and which technical problems to fix first.",
-          "Medical content has to be accurate as well as findable, so we write pages for clarity and for medical accuracy.",
+          "Buyers now look in several places before they get in touch: Google search, Google Maps, AI answers and social feeds. We plan these as one program instead of four separate campaigns, because the same things win in all of them: clear pages, real expertise, consistent business details and content that answers the question someone is actually asking.",
+          "The website is the base. If it is slow, unclear or missing the pages buyers look for, every other channel sends people to a dead end, so that is where we start.",
         ],
       },
       {
-        title: "Why Maps matters for a local practice",
+        title: "Search: Google, Maps and AI answers",
         body: [
-          "Many patients choose from the map results without opening a website. We complete and optimize the Google Business Profile, keep the practice name, address and phone number consistent across the web, and connect the profile to the right service pages.",
+          "We begin with a technical audit and a map of what your buyers search for. That map decides which pages to rewrite, which to add and which technical problems to fix first.",
+          "For local businesses we complete and optimize the Google Business Profile, keep the name, address and phone number consistent across the web, and connect the profile to the right pages. We also track Google's AI Overview and assistants such as ChatGPT next to rankings. Nobody can guarantee a mention there, and we don't claim to.",
         ],
       },
       {
-        title: "How AI answers fit in",
+        title: "Social media that answers searches",
         body: [
-          "Google's AI Overview and assistants such as ChatGPT draw on clear pages, visible credentials and consistent practice details. We build those foundations and track AI Overview mentions next to rankings. Nobody can guarantee a mention, and we don't claim to.",
+          "Many people search inside Facebook and Instagram, not only Google. We plan social content around those searches: what people type, where they are and what they want to see before they message you.",
+          "For PHC Aesthetic & Derma Care we used treatment-led, location-focused posts, doctor-led videos and live sessions, and the clinic now appears in Facebook searches for specific treatments in its area.",
         ],
+        link: { label: "Read the PHC Aesthetic project", href: "/work/phc-aesthetic" },
+      },
+      {
+        title: "Turning visits into enquiries",
+        body: [
+          "Traffic only matters when it turns into enquiries. We design and build landing pages for specific offers and searches, and we report monthly on leads and enquiries rather than rankings alone.",
+        ],
+        link: { label: "See landing pages we have designed", href: "/work/landing-pages" },
       },
       {
         title: "An example: Dr. Kibria",
@@ -374,20 +387,28 @@ export const services: Service[] = [
         ],
         link: { label: "Read the Dr. Kibria case study", href: "/work/dr-kibria-seo" },
       },
+      {
+        title: "Who it is for",
+        body: [
+          "Growing companies and practices in Boston, New York and beyond that win business when people find them by search, on the map or in their feed. Our strongest measured results so far are with healthcare practices, where trust and local visibility decide who gets the call.",
+        ],
+        link: { label: "How we work with healthcare practices", href: "/industries/healthcare-practices" },
+      },
     ],
     faqs: [
+      { q: "What does SEO and digital marketing include?", a: "Technical SEO, local search and the Google Business Profile, content for buyers and AI answers, social media content and landing pages, planned as one program and measured by enquiries." },
       { q: "Is SEO still worth it with AI search?", a: "Yes. AI answer engines draw on the same signals: clear pages, real expertise and consistent business data. We optimize for both." },
-      { q: "Who is this service for?", a: "Clinics, surgeons and specialist practices that need patients to find and trust them. SEO is an add-on to our automation and software work, focused on healthcare, where we have measured results." },
-      { q: "How long until we see results?", a: "Month one is the audit, technical fixes and a search intent map. Content, local SEO and authority work follow in months two to four. For Dr. Kibria, a consultant surgeon, that produced 150%+ organic traffic growth and page one for 10+ keywords in four months." },
-      { q: "Do you handle Google Maps and the Business Profile?", a: "Yes. Local SEO and Google Business Profile optimization are part of every program, because most patients compare practices on Maps before they call." },
-      { q: "How do you report progress?", a: "Monthly, tied to leads and appointment requests rather than rankings alone. Rankings and AI Overview mentions are tracked, but they are a means, not the goal." },
+      { q: "How long until we see results?", a: "Month one is the audit, technical fixes and a search intent map. Content, local SEO, social content and authority work follow in months two to four. For Dr. Kibria, a consultant surgeon, that produced 150%+ organic traffic growth and page one for 10+ keywords in four months." },
+      { q: "Do you handle Google Maps and the Business Profile?", a: "Yes. Local SEO and Google Business Profile optimization are part of every program for local businesses, because most buyers compare options on Maps before they call." },
+      { q: "Can this work alongside your automation work?", a: "Yes. Marketing brings enquiries in; automation makes sure none of them wait. For example, new leads from web forms and social messages can go straight into your CRM with a follow-up started." },
+      { q: "How do you report progress?", a: "Monthly, tied to leads and enquiries rather than rankings alone. Rankings and AI Overview mentions are tracked, but they are a means, not the goal." },
     ],
-    metaTitle: "Healthcare SEO in Boston: Local & AI Search | Cognixlab",
-    metaDescription: "SEO for healthcare practices: technical fixes, Google Maps and content that gets you found in search and AI answers. Measured by appointment requests.",
+    metaTitle: "SEO & Digital Marketing Services in Boston | Cognixlab",
+    metaDescription: "SEO, local search, AI answers, social content and landing pages for growing companies in Boston and New York. Measured by enquiries, not rankings.",
   },
 ];
 
-/** The three services the site leads with; SEO & Growth is listed separately as an add-on. */
+/** The services the site leads with; any add-on is listed separately below them. */
 export const coreServices = services.filter((s) => !s.addon);
 export const addonServices = services.filter((s) => s.addon);
 
@@ -528,7 +549,7 @@ export const industries: Industry[] = [
       "Credentials that don't come through online",
     ],
     proofSlugs: ["dr-kibria-seo", "phc-aesthetic"],
-    serviceSlugs: ["seo-growth"],
+    serviceSlugs: ["seo-digital-marketing"],
     details: [
       {
         title: "How patients find a practice",
@@ -541,7 +562,7 @@ export const industries: Industry[] = [
         body: [
           "We audit the website, map the searches that matter for your specialty and restructure service pages around them. We then improve the Google Business Profile, make qualifications easy to see and publish content written for patients, with medical accuracy in mind.",
         ],
-        link: { label: "How our healthcare SEO service works", href: "/services/seo-growth" },
+        link: { label: "How our SEO and digital marketing service works", href: "/services/seo-digital-marketing" },
       },
       {
         title: "What changed for Dr. Kibria",
@@ -591,7 +612,7 @@ export type CaseStudy = {
   title: string;
   headline: string;
   industry: string;
-  service: "AI & Software" | "Product & UX" | "SEO & Growth";
+  service: "AI & Software" | "Product & UX" | "SEO & Digital Marketing";
   status: string;
   timeline?: string;
   cover: string;
@@ -902,7 +923,7 @@ export const cases: CaseStudy[] = [
     title: "Dr. Kibria",
     headline: "Page one on Google and top of Maps for a consultant surgeon, in four months",
     industry: "Healthcare practices",
-    service: "SEO & Growth",
+    service: "SEO & Digital Marketing",
     status: "Complete",
     timeline: "4 months",
     cover: "/img/work/kibria-cover.webp",
@@ -937,7 +958,7 @@ export const cases: CaseStudy[] = [
     title: "PHC Aesthetic",
     headline: "Local Facebook search visibility for a dermatologist-led clinic",
     industry: "Healthcare practices",
-    service: "SEO & Growth",
+    service: "SEO & Digital Marketing",
     status: "Ongoing",
     cover: "/img/work/phc-cover.webp",
     coverAlt: "Phone and ring light set up to film in an aesthetic clinic treatment room",
