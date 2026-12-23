@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Onest, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
@@ -38,6 +39,11 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#10120d", colorScheme: "dark" };
 
+// Google Analytics 4. Loaded after hydration so it never delays first paint.
+// Route changes in the App Router are tracked by GA4 enhanced measurement (browser history events).
+const GA_ID = "G-S9BKSNVLET";
+const gaInit = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`;
+
 // Marks JS as available so reveal targets can start hidden. If hydration never hands them to GSAP, show them anyway.
 const bootScript = `document.documentElement.classList.add('js');setTimeout(function(){document.querySelectorAll('[data-pending]').forEach(function(e){e.removeAttribute('data-pending')})},4000);`;
 
@@ -57,6 +63,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </SiteChrome>
           </BookingProvider>
         </SmoothScroll>
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+        <Script id="ga-init" strategy="afterInteractive">{gaInit}</Script>
       </body>
     </html>
   );
