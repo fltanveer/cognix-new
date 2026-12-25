@@ -52,7 +52,7 @@ What was changed and why is in the SEO plan shared with the team. Rules to keep 
 - [ ] Set `LEAD_WEBHOOK_URL` and test a form submission end to end.
 
 **Permissions and facts**
-- [ ] Written permission to name: Auto Inspect, PKNail, Paperade AI, BudgetNow, Dr. S. M. G. Kibria, PHC Aesthetic & Derma Care, JVS Management (proof marquee + case studies).
+- [ ] Written permission to name: Auto Inspect, PKNail, Paperade AI, BudgetNow, Dr. S. M. G. Kibria, PHC Aesthetic & Derma Care, JVS Management, SenTekse (AIxAIoT), HR Pivot Works (proof marquee + case studies).
 - [ ] Auto Inspect: confirm the five stage names in `InspectRun.tsx` and deployment status "Live".
 - [ ] PKNail 2.0: confirm status text "Revit 2026 add-in live" and supply real screenshots (point cloud → plan → Revit model) to replace the generated diagram if wanted.
 - [ ] Testimonials: the three existing quotes are used as published (lightly trimmed).

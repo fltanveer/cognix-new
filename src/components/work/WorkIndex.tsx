@@ -7,12 +7,18 @@ import "./collection.css";
 
 /**
  * The Work index, grouped by what each entry actually is, so nobody mistakes a design collection for a
- * measured case study: products we built, growth results, product design, collections of separate client
+ * measured case study: the latest sites, products we built, growth results, product design, collections of separate client
  * designs, and labelled concept samples.
  */
 const pick = (slugs: string[]) => slugs.map((s) => cases.find((c) => c.slug === s)).filter(Boolean) as CaseStudy[];
 
 const GROUPS = [
+  {
+    id: "latest",
+    title: "Latest projects",
+    intro: "Our newest sites, designed and built in code. Each page explains the brief and what we made, not business results.",
+    items: pick(["aixaiot", "hr-pivot-works"]),
+  },
   {
     id: "built",
     title: "Products we built",
