@@ -1,0 +1,732 @@
+/*
+ * Animated Stageshow cover for Prof. Dr. S. M. G. Kibria (Healthcare SEO).
+ * Strictly scoped under .kib-cv (NOT .cv) so Phone keeps its native iOS status bar safe area.
+ */
+.kib-cv .ss-stage {
+  overflow: hidden;
+  background:
+    radial-gradient(88% 68% at 48% -10%, #243545 0%, transparent 72%),
+    #131c24;
+  font-family: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.kib-scene {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- Browser Window (light Google Search UI) ---------- */
+.kib-cv .kib-browser.ss-window {
+  position: absolute;
+  z-index: 2;
+  background: #ffffff;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 14px;
+  box-shadow: 0 36px 76px rgb(0 0 0 / 0.5), 0 8px 22px rgb(0 0 0 / 0.3);
+  opacity: 0;
+  transform: translateY(34px);
+  transition: transform 0.95s cubic-bezier(0.05, 0.85, 0.3, 1), opacity 0.65s ease-out;
+  will-change: transform;
+  overflow: hidden;
+}
+
+.kib-scene[data-on] .kib-browser.ss-window {
+  opacity: 1;
+  transform: none;
+}
+
+.kib-cv .kib-browser .ss-window__bar {
+  background: #f1f3f4;
+  border-bottom: 1px solid #e0e3e7;
+}
+
+.kib-cv .kib-browser .ss-window__url {
+  background: #ffffff;
+  border: 1px solid #dadce0;
+  color: #5f6368;
+  font-size: 11px;
+}
+
+.kib-cv .kib-browser--compact .ss-window__bar {
+  height: 30px;
+}
+
+.kib-cv .kib-browser--compact .ss-window__url {
+  font-size: 9.5px;
+  padding: 2px 9px;
+}
+
+.kib-cv .kib-browser .ss-window__body {
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.kib-serp {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  color: #202124;
+}
+
+.kib-serp-top {
+  border-bottom: 1px solid #ebebeb;
+  background: #ffffff;
+  flex: none;
+}
+
+.kib-browser--hero .kib-serp-top {
+  padding: 18px 28px 0;
+}
+
+.kib-browser--compact .kib-serp-top {
+  padding: 11px 16px 0;
+}
+
+.kib-serp-searchrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.kib-browser--compact .kib-serp-searchrow {
+  gap: 9px;
+}
+
+.kib-g-mark {
+  display: block;
+  flex: none;
+}
+
+.kib-search-pill {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #dfe1e5;
+  box-shadow: 0 2px 6px rgb(32 33 36 / 0.06);
+}
+
+.kib-browser--hero .kib-search-pill {
+  height: 44px;
+  padding: 0 18px;
+}
+
+.kib-browser--compact .kib-search-pill {
+  height: 32px;
+  padding: 0 12px;
+}
+
+.kib-query {
+  font-size: 16px;
+  font-weight: 400;
+  color: #202124;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-flex;
+  align-items: center;
+  letter-spacing: -0.01em;
+}
+
+.kib-browser--compact .kib-query {
+  font-size: 11.5px;
+}
+
+.kib-caret {
+  display: inline-block;
+  width: 2px;
+  height: 18px;
+  margin-left: 1px;
+  background: #1a73e8;
+  border-radius: 1px;
+  animation: kib-blink 0.9s step-end infinite;
+}
+
+.kib-browser--compact .kib-caret {
+  height: 13px;
+  width: 1.5px;
+}
+
+@keyframes kib-blink {
+  50% { opacity: 0; }
+}
+
+.kib-search-ico {
+  color: #4285f4;
+  flex: none;
+}
+
+.kib-tabs {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 12px;
+  padding-left: 36px;
+}
+
+.kib-browser--compact .kib-tabs {
+  gap: 14px;
+  margin-top: 8px;
+  padding-left: 25px;
+}
+
+.kib-tab {
+  position: relative;
+  font-size: 13px;
+  font-weight: 500;
+  color: #5f6368;
+  padding: 0 2px 10px;
+  white-space: nowrap;
+}
+
+.kib-browser--compact .kib-tab {
+  font-size: 10px;
+  padding: 0 1px 7px;
+}
+
+.kib-tab[data-active] {
+  color: #1a73e8;
+  font-weight: 600;
+}
+
+.kib-tab[data-active]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2.5px;
+  border-radius: 2px 2px 0 0;
+  background: #1a73e8;
+}
+
+/* Results Body */
+.kib-serp-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.kib-browser--hero .kib-serp-body {
+  padding: 20px 28px 28px;
+  gap: 18px;
+}
+
+.kib-browser--compact .kib-serp-body {
+  padding: 12px 16px 24px;
+  gap: 11px;
+}
+
+/* AI Overview Card */
+.kib-ai-card {
+  background: #f4f8ff;
+  border: 1px solid #d2e3fc;
+  border-radius: 14px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1), transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kib-ai-card[data-ready] {
+  opacity: 1;
+  transform: none;
+}
+
+.kib-browser--hero .kib-ai-card {
+  padding: 16px 20px 18px;
+}
+
+.kib-browser--compact .kib-ai-card {
+  padding: 10px 12px 11px;
+  border-radius: 10px;
+}
+
+.kib-ai-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.kib-browser--compact .kib-ai-head {
+  margin-bottom: 6px;
+}
+
+.kib-ai-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #174ea6;
+  letter-spacing: -0.01em;
+}
+
+.kib-browser--compact .kib-ai-pill {
+  font-size: 9.5px;
+  gap: 4px;
+}
+
+.kib-cite-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3.5px 9px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #c5dafc;
+  color: #1967d2;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.kib-browser--compact .kib-cite-pill {
+  font-size: 8.5px;
+  padding: 2px 7px;
+  gap: 3px;
+}
+
+.kib-ai-copy {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #1f2937;
+  letter-spacing: -0.005em;
+}
+
+.kib-browser--compact .kib-ai-copy {
+  font-size: 10px;
+  line-height: 1.42;
+}
+
+.kib-ai-copy strong {
+  font-weight: 600;
+  color: #0b1620;
+}
+
+.kib-ai-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.kib-ai-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4.5px 10px;
+  border-radius: 8px;
+  background: #e8f0fe;
+  color: #174ea6;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+/* #1 Organic Result Card */
+.kib-org-card {
+  background: #ffffff;
+  border: 1px solid #e8eaed;
+  border-radius: 14px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.08s, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+}
+
+.kib-org-card[data-ready] {
+  opacity: 1;
+  transform: none;
+}
+
+.kib-browser--hero .kib-org-card {
+  padding: 18px 20px;
+}
+
+.kib-browser--compact .kib-org-card {
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+.kib-org-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kib-org-site {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.kib-browser--compact .kib-org-site {
+  gap: 7px;
+}
+
+.kib-favicon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #131c24;
+  color: #c9f31d;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.kib-browser--compact .kib-favicon {
+  width: 20px;
+  height: 20px;
+}
+
+.kib-org-crumb {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kib-org-domain {
+  font-size: 13px;
+  font-weight: 600;
+  color: #202124;
+}
+
+.kib-org-path {
+  font-size: 12px;
+  color: #5f6368;
+}
+
+.kib-browser--compact .kib-org-domain {
+  font-size: 9.5px;
+}
+
+.kib-browser--compact .kib-org-path {
+  font-size: 8.5px;
+}
+
+.kib-rank-badge {
+  flex: none;
+  padding: 3.5px 9px;
+  border-radius: 999px;
+  background: #ecfdf3;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.kib-org-title {
+  margin-top: 9px;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.28;
+  color: #1a0dab;
+  letter-spacing: -0.015em;
+}
+
+.kib-browser--compact .kib-org-title {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.26;
+}
+
+.kib-org-snippet {
+  margin: 7px 0 0;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: #4d5156;
+}
+
+.kib-browser--compact .kib-org-snippet {
+  margin-top: 4px;
+  font-size: 9.5px;
+  line-height: 1.38;
+}
+
+.kib-sitelinks {
+  margin-top: 13px;
+  padding-top: 11px;
+  border-top: 1px solid #f1f3f4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kib-browser--compact .kib-sitelinks {
+  margin-top: 8px;
+  padding-top: 7px;
+  gap: 5px;
+}
+
+.kib-sitelink {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #f8f9fa;
+  border: 1px solid #e8eaed;
+  font-size: 12px;
+  font-weight: 500;
+  color: #1a0dab;
+  white-space: nowrap;
+}
+
+.kib-browser--compact .kib-sitelink {
+  padding: 3px 7px;
+  font-size: 8.5px;
+  gap: 2px;
+}
+
+/* ---------- Right Phone: Google Maps Local Listing ---------- */
+.kib-phone {
+  position: absolute;
+  z-index: 3;
+  opacity: 0;
+  transform: translateY(48px);
+  transition: transform 1.05s cubic-bezier(0.05, 0.85, 0.3, 1) 110ms, opacity 0.65s ease-out 110ms;
+  filter: drop-shadow(0 32px 46px rgb(0 0 0 / 0.44)) drop-shadow(0 6px 14px rgb(0 0 0 / 0.28));
+  will-change: transform;
+}
+
+.kib-scene[data-on] .kib-phone {
+  opacity: 1;
+  transform: none;
+}
+
+/* Phone screen is 402 x 874 pt, scaled down cleanly by Phone */
+.kib-maps {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #eef2f6;
+  color: #202124;
+  position: relative;
+}
+
+.kib-map-area {
+  position: relative;
+  height: 416px;
+  flex: none;
+  overflow: hidden;
+  background: #eef2f6;
+}
+
+.kib-map-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.kib-map-search {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  right: 18px;
+  height: 48px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgb(0 0 0 / 0.08);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.12);
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #202124;
+}
+
+.kib-map-search-ico {
+  color: #1a73e8;
+  flex: none;
+}
+
+/* Animated pin drop + subtle lime ring */
+.kib-pin-wrap {
+  opacity: 0;
+  transform: translateY(-28px);
+  transition: transform 0.52s cubic-bezier(0.22, 1.25, 0.36, 1), opacity 0.32s ease;
+}
+
+.kib-pin-wrap[data-dropped] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.kib-pin-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.kib-pin-wrap[data-dropped] .kib-pin-ring {
+  animation: kib-pulse 2.2s ease-out infinite;
+}
+
+@keyframes kib-pulse {
+  0% { transform: scale(0.7); opacity: 0.9; }
+  75% { transform: scale(2.15); opacity: 0; }
+  100% { transform: scale(2.15); opacity: 0; }
+}
+
+/* Bottom Clinic Sheet */
+.kib-sheet {
+  position: relative;
+  margin-top: -22px;
+  flex: 1;
+  min-height: 0;
+  background: #ffffff;
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -10px 28px rgb(19 28 36 / 0.14);
+  padding: 14px 22px 34px;
+  display: flex;
+  flex-direction: column;
+}
+
+.kib-sheet-handle {
+  width: 44px;
+  height: 5px;
+  border-radius: 99px;
+  background: #d0d5dd;
+  align-self: center;
+  margin-bottom: 18px;
+}
+
+.kib-sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.kib-sheet-av {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: #131c24;
+  color: #c9f31d;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.kib-sheet-meta {
+  min-width: 0;
+}
+
+.kib-sheet-name {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #111827;
+  letter-spacing: -0.02em;
+}
+
+.kib-sheet-cat {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #5f6368;
+}
+
+.kib-sheet-addr {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.kib-sheet-addr svg {
+  color: #1a73e8;
+  flex: none;
+}
+
+.kib-sheet-ctas {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1.05fr 1.15fr 1fr;
+  gap: 8px;
+}
+
+.kib-cta {
+  height: 44px;
+  border-radius: 999px;
+  background: #e8f0fe;
+  color: #174ea6;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.kib-cta--primary {
+  background: #1a73e8;
+  color: #ffffff;
+}
+
+.kib-cta--primary[data-pressed] {
+  transform: scale(0.95);
+  background: #1558b0;
+  box-shadow: 0 0 0 4px rgb(26 115 232 / 0.25);
+}
+
+.kib-sheet-details {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #eef0f3;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kib-detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.38;
+  color: #4b5563;
+}
+
+.kib-detail-row svg {
+  color: #6b7280;
+  flex: none;
+  margin-top: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kib-cv .kib-browser.ss-window,
+  .kib-ai-card,
+  .kib-org-card,
+  .kib-phone,
+  .kib-pin-wrap,
+  .kib-cta {
+    transition: none;
+  }
+  .kib-caret,
+  .kib-pin-wrap[data-dropped] .kib-pin-ring {
+    animation: none;
+  }
+}

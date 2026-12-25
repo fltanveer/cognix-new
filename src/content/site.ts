@@ -603,7 +603,11 @@ export const industries: Industry[] = [
 export type Visual =
   | { kind: "phones"; screens: string[]; ground: string; dark?: boolean }
   | { kind: "window"; screens: string[]; ground: string; title: string }
-  | { kind: "pages"; ground: string; pages: { src: string; title?: string; url?: string; reach?: number }[] };
+  | { kind: "pages"; ground: string; pages: { src: string; title?: string; url?: string; reach?: number }[] }
+  | { kind: "phc"; ground: string; media: { prp: string; care: string; live: string; protocol: string } }
+  | { kind: "pknail"; ground: string }
+  | { kind: "kibria"; ground: string }
+  | { kind: "jvs"; ground: string; screens: string[] };
 
 /** One design in a collection. `h` is the full-page screenshot height at 1280 px wide (drives the hover scroll). */
 export type CollectionItem = { name: string; category: string; timeline?: string; src: string; h: number; url?: string };
@@ -750,7 +754,8 @@ export const cases: CaseStudy[] = [
     service: "AI & Software",
     status: "Live in Revit 2026",
     cover: "/img/work/pknail-cover.webp",
-    coverAlt: "Studio monitor turning a building point cloud into a clean wall model, with a laser scanner on a tripod beside it",
+    coverAlt: "PKNail 2.0 inside Revit 2026 converting a building laser scan point cloud into native editable Revit wall and opening elements",
+    visual: { kind: "pknail", ground: "#12161b" },
     metric: { value: "18h → 45m", label: "scan-to-model time, native Revit elements with no hand tracing" },
     flagship: true,
     summary: "An engine that takes a site scan, extracts walls, openings and plan geometry with AI, and produces a native Revit model instead of a traced reference—cutting scan-to-model time from 18 hours to 45 minutes.",
@@ -766,7 +771,11 @@ export const cases: CaseStudy[] = [
       { value: "85%", label: "reduction in manual drafting time per site survey" },
       { value: "Native", label: "Revit 2026 elements, not imported reference geometry" },
     ],
-    gallery: [],
+    gallery: [
+      { src: "/img/work/p/pknail/board-pipeline.webp", alt: "PKNail 2.0 three-stage pipeline: raw LiDAR point cloud, AI geometry extraction and native Revit 2026 floor plan", wide: true },
+      { src: "/img/work/p/pknail/board-revit-addin.webp", alt: "PKNail 2.0 Revit 2026 add-in showing a selected native wall assembly and editable Revit element properties" },
+      { src: "/img/work/p/pknail/board-turnaround.webp", alt: "Scan-to-model turnaround comparison: 18 hours of manual point-cloud tracing reduced to 45 minutes with PKNail 2.0" },
+    ],
     metaTitle: "PKNail 2.0: AI Scan-to-Revit Software Case Study | Cognixlab",
     metaDescription: "PKNail 2.0 project: an AI scan-to-Revit engine that converts point clouds into native Revit models in 45 minutes instead of 18 hours. Revit 2026 add-in live.",
   },
@@ -998,7 +1007,8 @@ export const cases: CaseStudy[] = [
     status: "Complete",
     timeline: "4 months",
     cover: "/img/work/kibria-cover.webp",
-    coverAlt: "Phone on a surgeon's desk showing a map with one highlighted location pin, beside a stethoscope",
+    coverAlt: "Prof. Dr. S. M. G. Kibria ranking page one on Google Search, AI Overview and Google Maps for Gulshan-2, Dhaka",
+    visual: { kind: "kibria", ground: "#131c24" },
     metric: { value: "150%+", label: "organic traffic growth" },
     flagship: true,
     summary: "Search, Maps and AI Overview visibility for a British-trained consultant general, vascular and laparoscopic surgeon with 38+ years of experience, generating 45+ extra appointment requests each month.",
@@ -1015,9 +1025,9 @@ export const cases: CaseStudy[] = [
       { value: "10+", label: "high-intent keywords on page one of Google" },
     ],
     gallery: [
-      { src: "/img/work/kibria-search.webp", alt: "Google search results showing Dr. Kibria on page one" },
-      { src: "/img/work/kibria-maps.webp", alt: "Google Maps listing for Dr. Kibria" },
-      { src: "/img/work/kibria-result.webp", alt: "Analytics review of organic traffic growth", wide: true },
+      { src: "/img/work/p/kibria/board-search-ai.webp", alt: "Google Search page-one ranking and AI Overview citation for Prof. Dr. S. M. G. Kibria", wide: true },
+      { src: "/img/work/p/kibria/board-maps.webp", alt: "Google Maps local visibility for Dr. Kibria at Lake View Clinic, Gulshan-2, Dhaka" },
+      { src: "/img/work/p/kibria/board-growth.webp", alt: "Four-month organic search growth trajectory: 150%+ organic traffic, 45+ extra monthly appointments and 10+ page-one keywords" },
     ],
     metaTitle: "Dr. Kibria: Healthcare SEO Case Study | Cognixlab",
     metaDescription: "SEO project: 150%+ organic traffic, 45+ extra monthly appointment requests, and page-one rankings for 10+ keywords for a consultant surgeon in four months.",
@@ -1032,7 +1042,17 @@ export const cases: CaseStudy[] = [
     service: "SEO & Digital Marketing",
     status: "Ongoing",
     cover: "/img/work/phc-cover.webp",
-    coverAlt: "Phone and ring light set up to film in an aesthetic clinic treatment room",
+    coverAlt: "PHC Aesthetic & Derma Care surfacing in local Facebook search for PRP treatment and aesthetic care in Banani, alongside clinic video content and Messenger inquiries",
+    visual: {
+      kind: "phc",
+      ground: "#162421",
+      media: {
+        prp: "/img/work/p/phc/photos/prp-consult.webp",
+        care: "/img/work/p/phc/photos/clinic-care.webp",
+        live: "/img/work/p/phc/photos/doctor-video.webp",
+        protocol: "/img/work/p/phc/photos/skincare-protocol.webp",
+      },
+    },
     summary: "Treatment-led, location-focused social content that put a Banani clinic in front of patients searching Facebook for specific treatments.",
     challenge: "The clinic's Facebook presence didn't appear in local searches. Competitors dominated treatment queries and content wasn't written for location-driven intent.",
     phases: [
@@ -1047,8 +1067,9 @@ export const cases: CaseStudy[] = [
       { value: "More", label: "Messenger inquiries and video watch time" },
     ],
     gallery: [
-      { src: "/img/work/phc-a.webp", alt: "PHC Aesthetic social content examples" },
-      { src: "/img/work/phc-b.webp", alt: "PHC Aesthetic Facebook search presence" },
+      { src: "/img/work/p/phc/board-search.webp", alt: "PHC Aesthetic & Derma Care in Facebook local search for PRP Treatment in Banani and Aesthetic care in Banani, alongside the clinic page", wide: true },
+      { src: "/img/work/p/phc/content-formats.webp", alt: "PHC Aesthetic treatment-led Facebook content formats: doctor-led educational video, Facebook Live Q&A and clinical protocol visuals" },
+      { src: "/img/work/p/phc/messenger-flow.webp", alt: "Local Facebook post discovery leading directly to a patient consultation inquiry in Messenger" },
     ],
     metaDescription: "Social visibility project: location-focused Facebook content that put PHC Aesthetic & Derma Care in local treatment searches in Banani, Dhaka.",
   },
@@ -1062,7 +1083,17 @@ export const cases: CaseStudy[] = [
     service: "Product & UX",
     status: "Complete",
     cover: "/img/work/jvs-cover.webp",
-    coverAlt: "Hand placing a sticky note on a sprint planning wall",
+    coverAlt: "JVS Management Scrum Ai website redesign featuring Dr. Jeff Sutherland, consulting services and the interactive AI Help Desk assistant",
+    visual: {
+      kind: "jvs",
+      ground: "#080B1A",
+      screens: [
+        "/img/work/p/jvs/hero.webp",
+        "/img/work/p/jvs/services.webp",
+        "/img/work/p/jvs/cases.webp",
+        "/img/work/p/jvs/ai-banner.webp",
+      ],
+    },
     summary: "JVS Management helps companies adopt Scrum and Agile properly, through coaching, training and leadership support.",
     challenge: "JVS needed to explain a nuanced consulting offer (coaching, training and organizational transformation) to leaders who have often seen Agile adopted badly before.",
     phases: [
@@ -1073,8 +1104,9 @@ export const cases: CaseStudy[] = [
     ],
     results: [],
     gallery: [
-      { src: "/img/work/jvs-a.webp", alt: "JVS Management coaching session" },
-      { src: "/img/work/jvs-b.webp", alt: "JVS Management team planning" },
+      { src: "/img/work/p/jvs/board-hero-services.webp", alt: "JVS Management Scrum Ai redesign: Dr. Jeff Sutherland hero, impact metrics and services cards", wide: true },
+      { src: "/img/work/p/jvs/board-editorial-cases.webp", alt: "JVS Management implementation guide, author spotlight and enterprise case studies" },
+      { src: "/img/work/p/jvs/board-ai-assistant.webp", alt: "JVS Management AI Expense Reporting banner and interactive Help Desk assistant widget" },
     ],
     metaDescription: "JVS Management: positioning and digital presence for an agile coaching and organizational transformation consultancy.",
   },

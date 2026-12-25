@@ -2,6 +2,10 @@
 
 import { Phone, Scroll, Stage, Window, type Act } from "@/stageshow/kit";
 import type { Visual } from "@/content/site";
+import { PhcVisual } from "./PhcVisual";
+import { PknailVisual } from "./PknailVisual";
+import { KibriaVisual } from "./KibriaVisual";
+import { JvsVisual } from "./JvsVisual";
 import "./case-visual.css";
 
 /**
@@ -201,6 +205,10 @@ export function CaseVisual({ visual, variant = "card", alt }: { visual: Visual; 
       {visual.kind === "phones" && <Phones v={visual} variant={variant} label={alt} />}
       {visual.kind === "window" && <AppWindow v={visual} variant={variant} label={alt} />}
       {visual.kind === "pages" && <Pages v={visual} variant={variant} />}
+      {visual.kind === "phc" && <PhcVisual v={visual} variant={variant} label={alt} />}
+      {visual.kind === "pknail" && <PknailVisual v={visual} variant={variant} label={alt} />}
+      {visual.kind === "kibria" && <KibriaVisual v={visual} variant={variant} label={alt} />}
+      {visual.kind === "jvs" && <JvsVisual v={visual} variant={variant} label={alt} />}
     </div>
   );
 }

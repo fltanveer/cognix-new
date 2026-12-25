@@ -1,0 +1,480 @@
+/*
+ * Animated Stageshow cover for PKNail 2.0 (Revit 2026 add-in).
+ * Strictly scoped under .pkn-cv so no styles leak into other stages.
+ */
+.pkn-cv .ss-stage {
+  overflow: hidden;
+  background:
+    radial-gradient(85% 65% at 50% -10%, color-mix(in srgb, var(--cv-ground) 72%, #8fa8c8 18%), transparent 72%),
+    var(--cv-ground);
+  font-family: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.pkn-scene {
+  position: absolute;
+  inset: 0;
+}
+
+/* Dark CAD / Revit macOS window chrome */
+.pkn-cv .pkn-win.ss-window {
+  position: absolute;
+  background: #141920;
+  border: 1px solid rgb(235 242 248 / 0.12);
+  border-radius: 14px;
+  box-shadow: 0 38px 80px rgb(0 0 0 / 0.56), 0 8px 24px rgb(0 0 0 / 0.34);
+  opacity: 0;
+  transform: translateY(34px);
+  transition: transform 0.95s cubic-bezier(0.05, 0.85, 0.3, 1), opacity 0.65s ease-out;
+  will-change: transform;
+  overflow: hidden;
+}
+
+.pkn-scene[data-on] .pkn-win.ss-window {
+  opacity: 1;
+  transform: none;
+}
+
+.pkn-cv .pkn-win .ss-window__bar {
+  background: #1b222c;
+  border-bottom: 1px solid rgb(235 242 248 / 0.08);
+  color: rgb(230 237 243 / 0.72);
+}
+
+.pkn-cv .pkn-win .ss-window__title {
+  color: rgb(230 237 243 / 0.76);
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
+}
+
+.pkn-cv .pkn-win .ss-window__body {
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 38px);
+  background: #12171e;
+}
+
+/* Top PKNail Add-in Ribbon */
+.pkn-ribbon {
+  height: 46px;
+  flex: none;
+  background: #181e26;
+  border-bottom: 1px solid rgb(235 242 248 / 0.08);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pkn-ribbon-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.pkn-logo {
+  height: 15px;
+  width: auto;
+  display: block;
+  opacity: 0.94;
+}
+
+.pkn-divider {
+  width: 1px;
+  height: 16px;
+  background: rgb(235 242 248 / 0.14);
+}
+
+.pkn-revit-tag {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgb(230 237 243 / 0.72);
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgb(235 242 248 / 0.06);
+  border: 1px solid rgb(235 242 248 / 0.09);
+  white-space: nowrap;
+}
+
+.pkn-steps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pkn-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgb(230 237 243 / 0.45);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.pkn-step[data-done] {
+  color: rgb(230 237 243 / 0.8);
+}
+
+.pkn-step[data-active] {
+  color: #e6edf3;
+  background: rgb(235 242 248 / 0.08);
+  border-color: rgb(235 242 248 / 0.14);
+}
+
+.pkn-step[data-active="lime"] {
+  color: #c9f31d;
+  background: rgb(201 243 29 / 0.1);
+  border-color: rgb(201 243 29 / 0.28);
+}
+
+.pkn-step[data-active="blue"] {
+  color: #93c5fd;
+  background: rgb(59 130 246 / 0.14);
+  border-color: rgb(59 130 246 / 0.34);
+}
+
+.pkn-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgb(230 237 243 / 0.8);
+  background: rgb(235 242 248 / 0.06);
+  border: 1px solid rgb(235 242 248 / 0.1);
+  white-space: nowrap;
+  flex: none;
+  transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.pkn-status-chip[data-mode="lime"] {
+  color: #c9f31d;
+  background: rgb(201 243 29 / 0.09);
+  border-color: rgb(201 243 29 / 0.32);
+}
+
+.pkn-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgb(230 237 243 / 0.55);
+  transition: background-color 0.3s ease;
+}
+
+.pkn-status-chip[data-mode="lime"] .pkn-status-dot {
+  background: #c9f31d;
+}
+
+/* Main workspace split */
+.pkn-workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.pkn-viewport {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  background:
+    radial-gradient(60% 55% at 50% 48%, rgb(36 48 64 / 0.42) 0%, transparent 100%),
+    #11161c;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pkn-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Point cloud layer */
+.pkn-cloud-wall {
+  transition: opacity 0.85s ease;
+}
+.pkn-cloud-clutter {
+  transition: opacity 0.7s ease;
+}
+
+/* Scan sweep beam */
+.pkn-sweep-group {
+  transform: translateX(-110px);
+  opacity: 0;
+  transition: transform 1.65s cubic-bezier(0.37, 0, 0.25, 1), opacity 0.35s ease;
+}
+.pkn-sweep-group[data-sweeping] {
+  transform: translateX(710px);
+  opacity: 1;
+}
+
+/* AI extraction lime vectors */
+.pkn-extract {
+  opacity: 0;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pkn-extract[data-show] {
+  opacity: 1;
+}
+
+/* Native Revit 2026 floor plan */
+.pkn-native {
+  opacity: 0;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pkn-native[data-show] {
+  opacity: 1;
+}
+
+.pkn-sel-wall {
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pkn-sel-wall[data-selected] {
+  opacity: 1;
+}
+
+/* Viewport corner HUD pills */
+.pkn-hud-tl {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  top: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.pkn-hud-pill {
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: rgb(20 25 32 / 0.84);
+  border: 1px solid rgb(235 242 248 / 0.11);
+  color: rgb(230 237 243 / 0.78);
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+}
+
+.pkn-hud-pill--lime {
+  color: #c9f31d;
+  border-color: rgb(201 243 29 / 0.28);
+  background: rgb(20 25 32 / 0.9);
+}
+
+.pkn-hud-pill--blue {
+  color: #93c5fd;
+  border-color: rgb(59 130 246 / 0.36);
+  background: rgb(20 25 32 / 0.9);
+}
+
+/* Bottom status strip for compact / card-md */
+.pkn-bottom-strip {
+  height: 36px;
+  flex: none;
+  background: #181e26;
+  border-top: 1px solid rgb(235 242 248 / 0.08);
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 10.5px;
+  color: rgb(230 237 243 / 0.68);
+}
+
+.pkn-bottom-accent {
+  color: #c9f31d;
+}
+
+/* Right Revit Properties / PKNail Inspector Sidebar */
+.pkn-sidebar {
+  width: 282px;
+  flex: none;
+  background: #181e26;
+  border-left: 1px solid rgb(235 242 248 / 0.09);
+  padding: 16px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+}
+
+.pkn-sidebar--compact {
+  width: 204px;
+  padding: 8px 10px 64px;
+  gap: 6px;
+}
+
+.pkn-sidebar--compact .pkn-sec {
+  padding: 8px 10px;
+}
+
+.pkn-sidebar--compact .pkn-sec-head {
+  margin-bottom: 5px;
+}
+
+.pkn-sidebar--compact .pkn-det-list {
+  gap: 5px;
+}
+
+.pkn-sidebar--compact .pkn-prop-grid {
+  gap: 4px;
+}
+
+.pkn-sidebar--compact .pkn-prop-row {
+  font-size: 10.5px;
+  line-height: 1.2;
+}
+
+.pkn-sec {
+  background: #131820;
+  border: 1px solid rgb(235 242 248 / 0.08);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.pkn-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(230 237 243 / 0.54);
+  margin-bottom: 10px;
+}
+
+.pkn-meter-track {
+  height: 5px;
+  border-radius: 99px;
+  background: rgb(235 242 248 / 0.08);
+  overflow: hidden;
+}
+
+.pkn-meter-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: #c9f31d;
+  transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease;
+}
+
+.pkn-meter-fill[data-blue] {
+  background: #3b82f6;
+}
+
+.pkn-meter-label {
+  margin-top: 7px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: rgb(230 237 243 / 0.8);
+}
+
+.pkn-det-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.pkn-det-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: rgb(230 237 243 / 0.82);
+}
+
+.pkn-det-badge {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 9.5px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: rgb(230 237 243 / 0.54);
+  background: rgb(235 242 248 / 0.06);
+  white-space: nowrap;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.pkn-det-badge[data-state="extract"] {
+  color: #c9f31d;
+  background: rgb(201 243 29 / 0.12);
+}
+
+.pkn-det-badge[data-state="native"] {
+  color: #93c5fd;
+  background: rgb(59 130 246 / 0.15);
+}
+
+.pkn-prop-sec {
+  transition: border-color 0.4s ease, opacity 0.4s ease;
+  opacity: 0.72;
+}
+
+.pkn-prop-sec[data-selected] {
+  opacity: 1;
+  border-color: rgb(59 130 246 / 0.45);
+}
+
+.pkn-prop-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pkn-prop-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+}
+
+.pkn-prop-k {
+  color: rgb(230 237 243 / 0.5);
+}
+
+.pkn-prop-v {
+  color: #e6edf3;
+  font-weight: 500;
+  text-align: right;
+}
+
+.pkn-prop-v--lime {
+  color: #c9f31d;
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pkn-cv .pkn-win.ss-window,
+  .pkn-step,
+  .pkn-status-chip,
+  .pkn-cloud-wall,
+  .pkn-cloud-clutter,
+  .pkn-sweep-group,
+  .pkn-extract,
+  .pkn-native,
+  .pkn-sel-wall,
+  .pkn-meter-fill,
+  .pkn-det-badge,
+  .pkn-prop-sec {
+    transition: none;
+  }
+}
