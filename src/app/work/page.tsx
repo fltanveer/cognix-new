@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Work: AI Automation & Software Case Studies",
   description:
-    "Cognixlab work: AI vehicle inspection in under two minutes, a scan-to-Revit engine, page-one SEO results, product design for clients, landing pages and live sites.",
+    "Cognixlab work: AI inspection in under two minutes, scan-to-Revit software, page-one SEO, product design, landing pages and live sites.",
   path: "/work",
 });
 

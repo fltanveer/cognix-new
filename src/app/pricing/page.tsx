@@ -12,7 +12,7 @@ import { CaseCard } from "@/components/work/CaseCard";
 import { getCase } from "@/content/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "AI Automation Pricing: Assessment, Pilots, Builds",
+  title: "Pricing: Assessment, Pilots & Builds",
   description: "Practical AI, scoped and priced up front. Free Workflow Review, $4,500 fixed Workflow Assessment, AI pilots from $12,000, implementation from $25,000.",
   path: "/pricing",
 });

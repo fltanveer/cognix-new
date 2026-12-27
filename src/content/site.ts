@@ -603,7 +603,7 @@ export const industries: Industry[] = [
 export type Visual =
   | { kind: "phones"; screens: string[]; ground: string; dark?: boolean }
   | { kind: "window"; screens: string[]; ground: string; title: string }
-  | { kind: "pages"; ground: string; pages: { src: string; title?: string; url?: string; reach?: number }[] }
+  | { kind: "pages"; ground: string; pages: { src: string; title?: string; url?: string; reach?: number; h: number }[] }
   | { kind: "phc"; ground: string; media: { prp: string; care: string; live: string; protocol: string } }
   | { kind: "pknail"; ground: string }
   | { kind: "kibria"; ground: string }
@@ -652,7 +652,7 @@ export const cases: CaseStudy[] = [
     status: "Designed and built",
     cover: "/img/work/p/aixaiot/cover.webp",
     coverAlt: "AIxAIoT website pages: overview with an isometric edge data center, the framework and the premises domains",
-    visual: { kind: "pages", ground: "#17160f", pages: [{ src: "/img/work/p/aixaiot/home.webp", title: "AIxAIoT" }, { src: "/img/work/p/aixaiot/framework.webp", title: "Framework" }, { src: "/img/work/p/aixaiot/domains.webp", title: "Domains" }] },
+    visual: { kind: "pages", ground: "#17160f", pages: [{ src: "/img/work/p/aixaiot/home.webp", title: "AIxAIoT", h: 4600 }, { src: "/img/work/p/aixaiot/framework.webp", title: "Framework", h: 4600 }, { src: "/img/work/p/aixaiot/domains.webp", title: "Domains", h: 4600 }] },
     metric: { value: "10 layers", label: "of standards in one interactive explorer" },
     flagship: true,
     summary: "AIxAIoT is SenTekse's framework for running AI on infrastructure a business owns, from room sensors to a complete edge data center in one locked cabinet. We designed and built the site that explains it, with interactive diagrams, worked sizing examples and a blog the client can publish to.",
@@ -686,7 +686,7 @@ export const cases: CaseStudy[] = [
     status: "Live",
     cover: "/img/work/p/hr-pivot-works/cover.webp",
     coverAlt: "HR Pivot Works website pages: home with an isometric workplace, services and the six-step approach",
-    visual: { kind: "pages", ground: "#01274e", pages: [{ src: "/img/work/p/hr-pivot-works/home.webp", url: "hrpivotworks.com" }, { src: "/img/work/p/hr-pivot-works/services.webp", url: "hrpivotworks.com/services" }, { src: "/img/work/p/hr-pivot-works/how-i-work.webp", url: "hrpivotworks.com/how-i-work" }] },
+    visual: { kind: "pages", ground: "#01274e", pages: [{ src: "/img/work/p/hr-pivot-works/home.webp", url: "hrpivotworks.com", h: 4600 }, { src: "/img/work/p/hr-pivot-works/services.webp", url: "hrpivotworks.com/services", h: 4600 }, { src: "/img/work/p/hr-pivot-works/how-i-work.webp", url: "hrpivotworks.com/how-i-work", h: 4600 }] },
     metric: { value: "3 paths", label: "so founders can start where they are" },
     flagship: true,
     summary: "HR Pivot Works is Prue Sinclair's independent advisory for founders and CEOs bringing AI into their teams. We redesigned the WordPress site as a fast Next.js site, with its own isometric illustrations, a clear service structure and an article studio.",
@@ -1121,7 +1121,7 @@ export const cases: CaseStudy[] = [
     timeline: "2 weeks to 2 months each",
     cover: "",
     coverAlt: "Landing pages for Capital Coin, Prospera and Silk Route scrolling in browser windows",
-    visual: { kind: "pages", ground: "#121316", pages: [{ src: "/img/work/p/landing/capital-coin.webp", title: "Capital Coin" }, { src: "/img/work/p/landing/prospera.webp", title: "Prospera" }, { src: "/img/work/p/landing/silk-route.webp", title: "Silk Route" }] },
+    visual: { kind: "pages", ground: "#121316", pages: [{ src: "/img/work/p/landing/capital-coin.webp", title: "Capital Coin", h: 6005 }, { src: "/img/work/p/landing/prospera.webp", title: "Prospera", h: 5933 }, { src: "/img/work/p/landing/silk-route.webp", title: "Silk Route", h: 7095 }] },
     collection: {
       kind: "designs",
       items: [
@@ -1168,7 +1168,7 @@ export const cases: CaseStudy[] = [
     timeline: "Shipped",
     cover: "",
     coverAlt: "Live sites for Edge Surgical, Argos Legal Group and FacilityFlow in browser windows",
-    visual: { kind: "pages", ground: "#202328", pages: [{ src: "/img/work/p/sites/edge.webp", url: "edgesurgical.vercel.app", reach: 0.35 }, { src: "/img/work/p/sites/argos.webp", url: "argos-legal-group.vercel.app", reach: 0.25 }, { src: "/img/work/p/sites/facilityflow.webp", url: "facilityflow.dk", reach: 0.35 }] },
+    visual: { kind: "pages", ground: "#202328", pages: [{ src: "/img/work/p/sites/edge.webp", url: "edgesurgical.vercel.app", reach: 0.35, h: 5814 }, { src: "/img/work/p/sites/argos.webp", url: "argos-legal-group.vercel.app", reach: 0.25, h: 5566 }, { src: "/img/work/p/sites/facilityflow.webp", url: "facilityflow.dk", reach: 0.35, h: 6400 }] },
     collection: {
       kind: "sites",
       items: [

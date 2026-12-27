@@ -31,7 +31,7 @@ export function Team({ title = "The people you’ll actually work with." }: { ti
         </h2>
         <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 md:gap-x-6">
           {team.map((m) => (
-            <li key={m.name} data-member="" data-pending="" className="group">
+            <li key={m.name} id={m.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")} data-member="" data-pending="" className="group">
               <div className="media-frame aspect-square">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img

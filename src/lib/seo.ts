@@ -33,9 +33,16 @@ type PageMetaInput = {
   noindex?: boolean;
 };
 
+/** File-based share cards for company pages; every other route keeps the root card. */
+function defaultOgImage(path: string) {
+  if (path === "/about" || path === "/pricing" || path === "/services" || path === "/industries") return `${path}/opengraph-image`;
+  if (/^\/(services|industries)\/[^/]+$/.test(path)) return `${path}/opengraph-image`;
+  return "/opengraph-image";
+}
+
 export function pageMetadata({ title, absoluteTitle, description, path, images, type = "website", publishedTime, modifiedTime, authors, noindex }: PageMetaInput): Metadata {
-  // A page's own openGraph replaces the root one, which drops the default share image; put it back.
-  images = images?.length ? images : ["/opengraph-image"];
+  // A page's own openGraph replaces the root one, which drops the default share image; put the right card back.
+  images = images?.length ? images : [defaultOgImage(path)];
   const openGraph: NonNullable<Metadata["openGraph"]> =
     type === "article"
       ? { type: "article", url: path, siteName: site.name, locale: "en_US", publishedTime, modifiedTime, authors, ...(images ? { images } : {}) }
@@ -50,6 +57,12 @@ export function pageMetadata({ title, absoluteTitle, description, path, images, 
 }
 
 export { ldJson } from "./ld";
+
+const personId = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 
 const founders = team.filter((m) => /founder/i.test(m.role));
 
@@ -90,7 +103,14 @@ export function siteGraph() {
         address,
         areaServed,
         knowsAbout,
-        founder: founders.map((m) => ({ "@type": "Person", name: m.name, jobTitle: m.role, worksFor: { "@id": ids.org } })),
+        founder: founders.map((m) => ({
+          "@type": "Person",
+          "@id": `${site.url}/about#${personId(m.name)}`,
+          name: m.name,
+          jobTitle: m.role,
+          url: `${site.url}/about`,
+          worksFor: { "@id": ids.org },
+        })),
         contactPoint: [{ "@type": "ContactPoint", contactType: "sales", email: site.email, telephone: site.phone, areaServed: "US", availableLanguage: ["en"] }],
         sameAs,
       },
@@ -156,6 +176,16 @@ export function breadcrumbLd(crumbs: Crumb[]) {
   };
 }
 
+/** Cover, else the first real screenshot already published for that project. */
+export function caseImage(c: CaseStudy): string | undefined {
+  if (c.cover) return c.cover;
+  const v = c.visual;
+  if (v?.kind === "phones" || v?.kind === "window" || v?.kind === "jvs") return v.screens[0];
+  if (v?.kind === "pages") return v.pages[0]?.src;
+  if (v?.kind === "phc") return v.media.prp;
+  return c.gallery[0]?.src;
+}
+
 /** A service page: what is offered, by whom, where, and the published starting price when there is one. */
 export function serviceLd(s: Service) {
   const offers =
@@ -212,7 +242,7 @@ export function caseLd(c: CaseStudy) {
     description: c.metaDescription,
     url,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    ...(c.cover ? { image: abs(c.cover) } : {}),
+    ...(caseImage(c) ? { image: abs(caseImage(c)!) } : {}),
     about: { "@type": "Thing", name: c.industry },
     genre: c.service,
     ...(c.results.length ? { abstract: c.results.map((r) => `${r.value} ${r.label}`).join(". ") } : {}),

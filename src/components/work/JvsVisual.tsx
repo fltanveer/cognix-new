@@ -147,6 +147,7 @@ export function JvsVisual({ v, variant = "card", label }: JvsVisualProps) {
                         <img
                           src={src}
                           alt={active ? `${label}, screen ${idx + 1} of ${screens.length}` : ""}
+                          loading="lazy"
                           decoding="async"
                           draggable={false}
                         />

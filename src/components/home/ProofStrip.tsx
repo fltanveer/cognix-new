@@ -27,7 +27,7 @@ export function ProofStrip() {
           <span key={l.name} className="client-logo">
             {/* Explicit size so the marquee can measure its track before the images load. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={l.src} alt={l.name} width={l.w} height={l.h0} style={{ height: l.h, width: "auto" }} loading="eager" decoding="async" />
+            <img src={l.src} alt={l.name} width={l.w} height={l.h0} style={{ height: l.h, width: "auto" }} loading="lazy" decoding="async" />
           </span>
         ))}
       />

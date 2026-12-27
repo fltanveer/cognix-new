@@ -16,7 +16,8 @@ import { CtaBand } from "@/components/CtaBand";
 import { InspectDemo } from "@/components/home/InspectDemo";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
-import { homeFaqs } from "@/content/site";
+import { CaseCard } from "@/components/work/CaseCard";
+import { cases, homeFaqs, site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -29,7 +30,7 @@ export const metadata: Metadata = pageMetadata({
 export default function Home() {
   return (
     <>
-      <Hero />
+      <Hero bookingMinutes={site.booking.minutes} />
       <ProofStrip />
       <Rewire art={<RewireArt />} />
 
@@ -45,7 +46,21 @@ export default function Home() {
         </div>
       </section>
 
-      <WorkRail />
+      <WorkRail>
+        {cases
+          .filter((c) => c.flagship)
+          .map((c, i) => (
+            <div key={c.slug} data-card="" className="rail-card lg:shrink-0">
+              <CaseCard c={c} priority={i === 0} />
+            </div>
+          ))}
+        <div data-card="" className="hidden lg:flex lg:w-[26vw] lg:shrink-0 lg:flex-col lg:justify-center">
+          <p className="text-[var(--ink-2)]">Also: social visibility for a dermatology clinic, positioning for an agile consultancy, and product design samples.</p>
+          <Link href="/work" className="link-u mt-4 self-start text-[var(--ink)]">
+            Browse all projects →
+          </Link>
+        </div>
+      </WorkRail>
 
       <section className="section tone-light" aria-labelledby="run-title">
         <div className="container-x grid items-center gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-6">
