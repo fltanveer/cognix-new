@@ -12,7 +12,7 @@ import { ScanToModel } from "@/components/work/ScanToModel";
 import { CaseVisual } from "@/components/work/CaseVisual";
 import { CollectionGallery } from "@/components/work/CollectionGallery";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbLd, caseLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbLd, caseImage, caseLd, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return cases.map((c) => ({ slug: c.slug }));
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     ...(c.metaTitle ? { absoluteTitle: c.metaTitle } : { title: `${c.title}: ${kind}` }),
     description: c.metaDescription,
     path: `/work/${c.slug}`,
-    images: c.cover ? [c.cover] : undefined,
+    images: caseImage(c) ? [caseImage(c)!] : undefined,
     // Design samples are concepts, not client work: keep them on the site but out of search results.
     noindex: c.sample,
   });

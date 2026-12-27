@@ -2,17 +2,14 @@
 
 import Link from "next/link";
 import { useRef } from "react";
-import { cases } from "@/content/site";
-import { CaseCard } from "@/components/work/CaseCard";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 /** Flagship case studies on a horizontal rail pinned to vertical scroll (desktop). Stacks on mobile. */
-export function WorkRail() {
+export function WorkRail({ children }: { children: React.ReactNode }) {
   const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
-  const flagships = cases.filter((c) => c.flagship);
 
   useGSAP(
     () => {
@@ -50,17 +47,7 @@ export function WorkRail() {
         </div>
 
         <div ref={track} className="mt-12 grid gap-14 lg:mt-16 lg:flex lg:gap-10 lg:pr-[20vw]">
-          {flagships.map((c, i) => (
-            <div key={c.slug} data-card="" className="rail-card lg:shrink-0">
-              <CaseCard c={c} priority={i === 0} />
-            </div>
-          ))}
-          <div data-card="" className="hidden lg:flex lg:w-[26vw] lg:shrink-0 lg:flex-col lg:justify-center">
-            <p className="text-[var(--ink-2)]">Also: social visibility for a dermatology clinic, positioning for an agile consultancy, and product design samples.</p>
-            <Link href="/work" className="link-u mt-4 self-start text-[var(--ink)]">
-              Browse all projects →
-            </Link>
-          </div>
+          {children}
         </div>
       </div>
     </section>

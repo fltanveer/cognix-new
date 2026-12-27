@@ -90,7 +90,7 @@ function PhcAvatar({ size = 40 }: { size?: number }) {
   return (
     <span className="phc-avatar" style={{ width: size, height: size }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/img/clients/phc.png" alt="" draggable={false} />
+      <img src="/img/clients/phc.png" alt="" loading="lazy" draggable={false} />
     </span>
   );
 }
@@ -145,7 +145,7 @@ export function PhcVisual({
                     <div className="phc-reel-card" data-active={s.queryIdx === 0 || undefined}>
                       <div className="phc-reel-img">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={v.media.live} alt="" decoding="async" draggable={false} />
+                        <img src={v.media.live} alt="" loading="lazy" decoding="async" draggable={false} />
                         <span className="phc-live-badge">
                           <span className="phc-live-dot" />
                           LIVE · Q&amp;A
@@ -159,7 +159,7 @@ export function PhcVisual({
                     <div className="phc-reel-card" data-active={s.queryIdx === 1 || undefined}>
                       <div className="phc-reel-img phc-reel-img--short">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={v.media.protocol} alt="" decoding="async" draggable={false} />
+                        <img src={v.media.protocol} alt="" loading="lazy" decoding="async" draggable={false} />
                         <span className="phc-live-badge phc-live-badge--sage">Clinical Protocol</span>
                       </div>
                       <div className="phc-reel-meta">
@@ -280,7 +280,7 @@ export function PhcVisual({
                         </div>
                         <div className="phc-fb-media">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={v.media.prp} alt="" decoding="async" draggable={false} />
+                          <img src={v.media.prp} alt="" loading="lazy" decoding="async" draggable={false} />
                           <div className="phc-fb-media-scrim" />
                           <span className="phc-fb-play" aria-hidden>
                             <Play size={22} fill="currentColor" strokeWidth={1.5} style={{ marginLeft: 2 }} />
@@ -318,7 +318,7 @@ export function PhcVisual({
                         </div>
                         <div className="phc-fb-media">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={v.media.care} alt="" decoding="async" draggable={false} />
+                          <img src={v.media.care} alt="" loading="lazy" decoding="async" draggable={false} />
                           <div className="phc-fb-media-scrim" />
                           <span className="phc-fb-pill">
                             <MapPin size={12} strokeWidth={2.2} aria-hidden />

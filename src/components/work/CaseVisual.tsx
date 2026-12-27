@@ -2,6 +2,7 @@
 
 import { Phone, Scroll, Stage, Window, type Act } from "@/stageshow/kit";
 import type { Visual } from "@/content/site";
+import { pageShot } from "@/lib/shots";
 import { PhcVisual } from "./PhcVisual";
 import { PknailVisual } from "./PknailVisual";
 import { KibriaVisual } from "./KibriaVisual";
@@ -67,6 +68,7 @@ function Track({ srcs, i, label }: { srcs: string[]; i: number; label?: string }
           key={v}
           src={srcs[mod(v, srcs.length)]}
           alt={label && v === i ? `${label}, screen ${mod(v, srcs.length) + 1} of ${srcs.length}` : ""}
+          loading="lazy"
           decoding="async"
           draggable={false}
           data-current={v === i || undefined}
@@ -183,7 +185,14 @@ function Pages({ v, variant }: { v: Extract<Visual, { kind: "pages" }>; variant:
                   <Scroll name={`pg${k}`} bar="overlay" className="cv-pagebody">
                     <div className="cv-pagewrap">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.src} alt={`${p.title ?? p.url ?? "Website"}: full page screenshot`} decoding="async" draggable={false} className="cv-page" />
+                      <img
+                        {...pageShot(p.src, p.h)}
+                        alt={`${p.title ?? p.url ?? "Website"}: full page screenshot`}
+                        loading="lazy"
+                        decoding="async"
+                        draggable={false}
+                        className="cv-page"
+                      />
                       {STOPS.map((f, idx) => (
                         <span key={idx} className="cv-mark" data-target={`pg${k}-${idx}`} style={{ top: `${f * reach * 100}%` }} />
                       ))}

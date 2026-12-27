@@ -5,7 +5,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Industries: Insurance, AEC & Healthcare Practices",
+  title: "Industries: Insurance, AEC & Healthcare",
   description: "Cognixlab focuses on three industries where we have shipped work: insurance and inspections, architecture/engineering/construction, and healthcare practices.",
   path: "/industries",
 });

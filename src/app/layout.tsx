@@ -39,7 +39,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#10120d", colorScheme: "dark" };
 
-// Google Analytics 4. Loaded after hydration so it never delays first paint.
+// Google Analytics 4. Loaded after the window load event so gtag.js (served from googletagmanager.com)
+// never competes with first paint, LCP or hydration on mobile.
 // Route changes in the App Router are tracked by GA4 enhanced measurement (browser history events).
 const GA_ID = "G-S9BKSNVLET";
 const gaInit = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`;
@@ -63,8 +64,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </SiteChrome>
           </BookingProvider>
         </SmoothScroll>
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
-        <Script id="ga-init" strategy="afterInteractive">{gaInit}</Script>
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="lazyOnload" />
+        <Script id="ga-init" strategy="lazyOnload">{gaInit}</Script>
       </body>
     </html>
   );

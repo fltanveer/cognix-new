@@ -48,7 +48,8 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     // The Studio (/studio) scrolls its own panes; smooth-scrolling the page would fight it.
-    if (prefersReducedMotion() || window.location.pathname.startsWith("/studio")) return;
+    // Touch devices keep native scrolling: Lenis mainly smooths wheel input, and the RAF loop costs mobile TBT.
+    if (prefersReducedMotion() || window.location.pathname.startsWith("/studio") || window.matchMedia("(pointer: coarse)").matches) return;
     const instance = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4), smoothWheel: true });
     instance.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => instance.raf(time * 1000);
