@@ -20,11 +20,8 @@ export function WorkRail({ children }: { children: React.ReactNode }) {
         const tl = gsap.timeline({
           scrollTrigger: { trigger: root.current, start: "top top", end: () => `+=${dist()}`, pin: true, scrub: 0.7, invalidateOnRefresh: true },
         });
+        // Cards stay on one top line; only the track moves.
         tl.to(t, { x: () => -dist(), ease: "none" }, 0).fromTo(bar.current, { scaleX: 0.08 }, { scaleX: 1, ease: "none" }, 0);
-        // Cards skew slightly with scroll velocity for a sense of mass.
-        t.querySelectorAll("[data-card]").forEach((card, i) => {
-          tl.fromTo(card, { y: i % 2 ? 40 : 0 }, { y: i % 2 ? -20 : 30, ease: "none" }, 0);
-        });
       });
       return () => mm.revert();
     },
