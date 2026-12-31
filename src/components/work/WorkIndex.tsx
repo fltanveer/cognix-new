@@ -14,16 +14,10 @@ const pick = (slugs: string[]) => slugs.map((s) => cases.find((c) => c.slug === 
 
 const GROUPS = [
   {
-    id: "latest",
-    title: "Latest projects",
-    intro: "Our newest sites, designed and built in code. Each page explains the brief and what we made, not business results.",
-    items: pick(["aixaiot", "hr-pivot-works"]),
-  },
-  {
-    id: "built",
-    title: "Products we built",
-    intro: "AI and software in production, with what changed and how we measured it.",
-    items: pick(["auto-inspect", "pknail"]),
+    id: "featured",
+    title: "Featured projects",
+    intro: "Recent websites and AI products we designed and built. Each page explains the brief, what we made and, where we measured it, what changed.",
+    items: pick(["aixaiot", "auto-inspect", "hr-pivot-works", "pknail"]),
   },
   {
     id: "growth",

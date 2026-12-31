@@ -27,6 +27,14 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
 });
 
+/** Home rail order: these lead, then any other flagship in its content order. */
+const HOME_FIRST = ["aixaiot", "auto-inspect", "hr-pivot-works"];
+const homeRail = () => {
+  const flagships = cases.filter((c) => c.flagship);
+  const rank = (slug: string) => (HOME_FIRST.includes(slug) ? HOME_FIRST.indexOf(slug) : HOME_FIRST.length);
+  return [...flagships].sort((a, b) => rank(a.slug) - rank(b.slug));
+};
+
 export default function Home() {
   return (
     <>
@@ -47,13 +55,11 @@ export default function Home() {
       </section>
 
       <WorkRail>
-        {cases
-          .filter((c) => c.flagship)
-          .map((c, i) => (
-            <div key={c.slug} data-card="" className="rail-card lg:shrink-0">
-              <CaseCard c={c} priority={i === 0} />
-            </div>
-          ))}
+        {homeRail().map((c, i) => (
+          <div key={c.slug} data-card="" className="rail-card lg:shrink-0">
+            <CaseCard c={c} priority={i === 0} />
+          </div>
+        ))}
         <div data-card="" className="hidden lg:flex lg:w-[26vw] lg:shrink-0 lg:flex-col lg:justify-center">
           <p className="text-[var(--ink-2)]">Also: social visibility for a dermatology clinic, positioning for an agile consultancy, and product design samples.</p>
           <Link href="/work" className="link-u mt-4 self-start text-[var(--ink)]">
